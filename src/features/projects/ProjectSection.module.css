@@ -1,7 +1,11 @@
 .projects {
-  --row-gap: clamp(5rem, 12vw, 10rem);
-  padding: var(--row-gap) clamp(1.25rem, 5vw, 5rem);
+  padding: clamp(5rem, 12vw, 10rem) clamp(1.25rem, 5vw, 5rem);
   background: var(--bg);
+}
+
+.heading, .deck {
+  max-width: 1100px;
+  margin-inline: auto;
 }
 
 .heading {
@@ -10,34 +14,89 @@
   line-height: 1;
 }
 
-.featured {
-  display: grid;
-  gap: var(--row-gap);
+/* The deck: each card pins a step lower than the previous one and covers it. */
+.deck {
+  --card-step: 12px;
+  --card-height: 600px;
+  --card-padding: 1.25rem;
+  --card-radius: 24px;
+  --pile-edges: calc(2 * var(--card-step));
+  /* Centered under the nav. A card taller than the screen pins only once its end is visible. */
+  --pile-top: min(
+    (100svh + var(--nav-clearance) - var(--card-height) - var(--pile-edges)) / 2,
+    100svh - var(--card-height) - var(--pile-edges) - var(--space-3)
+  );
 }
 
-.row, .upcoming {
-  display: grid;
-  gap: var(--space-6);
+.anchor { position: relative; pointer-events: none; }
+.coverRange {
+  position: absolute;
+  height: calc(var(--card-height) - var(--card-step));
+}
+
+.card {
+  isolation: isolate;
+  position: relative;
+  height: var(--card-height);
+  overflow: clip;
+  border-radius: var(--card-radius);
+  transform-origin: top center;
+}
+
+.card:not(:last-child) { margin-bottom: var(--space-3); }
+.shade { position: absolute; inset: 0; z-index: 2; background: var(--bg); pointer-events: none; }
+
+/* Portrait card: the picture takes the space the text leaves and dissolves behind it. */
+.project {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.onmo { background: var(--project-navy); }
+.setrace {
+  background: radial-gradient(ellipse 90% 60% at 50% 20%, var(--project-warm-light), transparent),
+    var(--project-brown);
 }
 
 .frame {
-  display: block;
-  align-self: center;
+  flex: 1;
+  min-height: 0;
+  margin-bottom: -4rem;
   overflow: hidden;
-  border-radius: var(--radius-control);
 }
+
+.frame:focus-visible { outline-offset: -4px; border-radius: var(--card-radius); }
 
 .frame img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: cover;
   transition: transform var(--motion-sweep);
 }
 
-.details {
-  align-self: center;
+.onmo img {
+  object-position: 80% center;
+  mask-image: linear-gradient(#000 45%, rgb(0 0 0 / 0.7) 62%, rgb(0 0 0 / 0.22) 80%, transparent 94%);
 }
+
+.setrace img {
+  height: 130%;
+  mask-image: linear-gradient(#000 30%, rgb(0 0 0 / 0.6) 44%, rgb(0 0 0 / 0.15) 54%, transparent 61%);
+}
+
+.details {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--card-padding);
+  pointer-events: none; /* the picture behind stays clickable */
+}
+
+.details .link { pointer-events: auto; }
 
 .label, .stack {
   color: var(--muted);
@@ -49,9 +108,10 @@
   font-size: var(--type-small);
 }
 
-.details h3 {
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  line-height: 1.05;
+.card h3 {
+  font-size: clamp(2.25rem, 3.6vw, 3.5rem);
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
 .description {
@@ -64,9 +124,10 @@
 .link {
   position: relative;
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   min-height: 44px;
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
   color: var(--accent);
   font-weight: 600;
   text-decoration: none;
@@ -90,22 +151,88 @@
   .link:hover::after { transform: scaleX(1); transform-origin: left; }
 }
 
-.development { margin-top: var(--row-gap); }
-.development h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
-.upcoming { margin-top: var(--space-8); gap: var(--space-10); }
-.upcoming h4 { font-size: var(--type-heading-sm); }
+.development {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: var(--card-padding);
+  color: var(--bg);
+  background: var(--text);
+}
 
-@media (min-width: 900px) {
-  .row {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    column-gap: clamp(2rem, 5vw, 5rem);
+.upcoming { display: grid; gap: var(--space-8); }
+.upcoming h4 { font-size: clamp(3rem, 7vw, 6rem); line-height: 1; }
+.upcoming .stack { color: var(--project-secondary); }
+
+/* Long translations need a taller card on very narrow phones. */
+@media (width < 375px) {
+  .deck { --card-height: 690px; }
+}
+
+/* Landscape card: text and picture side by side. */
+@media (min-width: 720px) {
+  .deck {
+    --card-step: 20px;
+    --card-height: clamp(480px, 100svh - var(--nav-clearance) - var(--pile-edges) - 2 * var(--space-5), 580px);
+    --card-padding: clamp(1.5rem, 3vw, 3rem);
+    --card-radius: 28px;
   }
 
-  .featured article:nth-child(even) .row {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  .details {
+    width: 44%;
+    height: 100%;
   }
 
-  .featured article:nth-child(even) .frame { grid-column: 2; grid-row: 1; }
-  .featured article:nth-child(even) .details { grid-column: 1; grid-row: 1; }
-  .upcoming { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .details .description { margin-top: auto; padding-top: var(--space-4); }
+  .link { margin-top: var(--space-3); }
+
+  .frame {
+    position: absolute;
+    inset: 0 0 0 25%;
+    margin: 0;
+  }
+
+  .onmo img {
+    object-position: left center;
+    mask-image:
+      linear-gradient(to right, transparent 14%, rgb(0 0 0 / 0.05) 21%, rgb(0 0 0 / 0.18) 29%, rgb(0 0 0 / 0.42) 37%, rgb(0 0 0 / 0.74) 46%, rgb(0 0 0 / 0.94) 55%, #000 62%),
+      linear-gradient(to bottom, #000 68%, rgb(0 0 0 / 0.72));
+    mask-composite: intersect;
+  }
+
+  .setrace {
+    background: radial-gradient(ellipse 55% 95% at 0% 60%, var(--project-warm-light), transparent),
+      var(--project-brown);
+  }
+
+  .setrace .details { margin-left: auto; }
+  .setrace .frame {
+    inset: -3% auto -5% -5%;
+    width: 62%;
+  }
+
+  .setrace img {
+    height: 100%;
+    object-fit: contain;
+    object-position: left center;
+    mask-image: none;
+  }
+
+  .upcoming { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-10); }
+}
+
+/* The picture area is nearly square here: keep the player and the controller in view. */
+@media (720px <= width < 960px) {
+  .onmo img { object-position: 55% center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card { position: sticky; }
+  .deck::after { content: ""; display: block; height: clamp(5rem, 18vh, 12rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transform: none !important; }
+  .shade { display: none; }
 }
