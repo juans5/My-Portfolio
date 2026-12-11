@@ -116,7 +116,7 @@ Welcome section with typing animations and call-to-action
 
 ### 💼 Projects
 
-Horizontal carousel of projects with lazy loading
+Featured projects with screenshots, live links and technology stacks, followed by projects in development.
 
 ### 👤 About Me
 
@@ -174,7 +174,7 @@ Contributions are welcome. Please:
 
 **Juan Simón** - [@LinkedIn](https://www.linkedin.com/in/juan-simon-developer/)
 
-Email: juansimontellezduran@gmail.com
+Email: simontellez05@gmail.com
 
 Portfolio: [See my portfolio]()
 
