@@ -1,22 +1,24 @@
 import styles from "./About.module.css";
-import { AboutBackground, AboutDescription, AnimateTitle } from "./components/index";
+import { AboutBackground } from "./components/AboutBackground";
+import { AboutDescription } from "./components/AboutDescription";
+import { useText } from "@/i18n/useText";
 import { useRef } from "react";
 import { useInView } from "framer-motion";
-import { components, constants } from "@/shared/index";
+import { Reveal } from "@/components/Reveal";
+import { SECTIONS } from "@/lib/site";
 
 export const AboutMe = () => {
-  const [, , { href }] = constants.NAV_LINKS;
-
+  const t = useText();
   const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { amount: 0.3 });
+  const isInView = useInView(containerRef, { amount: 0.3, once: true });
 
   return (
-    <components.AnimateIn id={href.replace("#", "")} className={styles.about_container}>
+    <Reveal as="section" id={SECTIONS.about} className={styles.about_container}>
       <AboutBackground className={styles.svg_background} startAnimation={isInView} />
       <div ref={containerRef} className={styles.content_wrapper}>
-        <AnimateTitle className={styles.svg_title} />
+        <h2 className={styles.title}>{t.about.title}</h2>
         <AboutDescription className={styles.description_container} />
       </div>
-    </components.AnimateIn>
+    </Reveal>
   );
 };

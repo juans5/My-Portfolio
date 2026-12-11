@@ -4,10 +4,12 @@
   display: grid;
   justify-items: center;
   grid-template-rows: auto 1fr;
-  gap: 2rem;
-  padding: 20px 12px;
-  background-color: #02182ba2;
+  gap: var(--space-8);
+  padding: var(--space-5) 0.8rem;
+  background-color: var(--bg);
 }
+
+.container h2 { text-transform: uppercase; }
 
 /* CALL TO ACTION (CTA) STYLES */
 
@@ -16,25 +18,31 @@
   display: flex;
   justify-content: center;
   text-align: center;
-  padding: 1rem;
-  margin-top: 20px;
-  border-radius: 1rem;
-  border: 2px solid #bfc2c7;
+  padding: var(--space-4);
+  margin-top: var(--space-5);
+  transition: transform var(--motion-interaction) ease;
+  border-radius: var(--space-4);
+  border: 0.125rem solid var(--muted);
+}
+
+.cta_container:hover {
+  border-color: var(--accent);
+  transform: translateY(calc(-1 * var(--space-2-5)));
 }
 
 .cta_container:hover a {
-  color: #000;
+  color: var(--accent);
 }
 
-.cta_container h1 {
-  font-size: 28px;
+.cta_container h2 {
+  font-size: var(--type-heading);
 }
 
 .cta_container a {
   display: inline-block;
-  padding: 4rem 0;
+  padding: var(--space-16) 0;
   text-decoration: none;
-  color: #fff;
+  color: var(--text);
 }
 
 /* INFO CONTAINER STYLES */
@@ -57,27 +65,27 @@
 .contact h2,
 .aboutme h2 {
   text-align: center;
-  font-size: 28px;
-  margin-bottom: 1rem;
+  font-size: var(--type-heading);
+  margin-bottom: var(--space-4);
 }
 
 /* CONTACT STYLES  */
 
 .contact address {
-  padding: 1rem;
+  padding: var(--space-4);
   font-style: normal;
   text-align: center;
-  color: #bfc2c7;
-  height: 100px;
+  color: var(--muted);
+  height: 6.25rem;
 }
 
 .contact address p:first-child {
-  font-size: 1rem;
-  margin-bottom: 1rem;
+  font-size: var(--type-body);
+  margin-bottom: var(--space-4);
 }
 
 .contact address p:last-child {
-  font-size: 22px;
+  font-size: var(--type-subheading);
 }
 
 /* ABOUTME STYLES  */
@@ -85,39 +93,37 @@
 .aboutme div {
   display: flex;
   width: 100%;
-  padding: 1rem;
+  padding: var(--space-4);
   justify-content: center;
   align-items: center;
-  gap: 1rem;
-  height: 100px;
+  gap: var(--space-4);
+  height: 6.25rem;
 }
 
 .aboutme a {
-  padding: 18px;
+  padding: var(--space-4);
   display: flex;
-  border: 2px solid #08415c;
+  border: 0.125rem solid var(--surface);
   border-radius: 50%;
-  transition:
-    background-color 0.25s ease-in-out,
-    transform 0.2s ease-in-out;
+  transition: transform var(--motion-interaction) ease-in-out;
   transform: scale(1);
-  color: #bfc2c7;
+  color: var(--muted);
 }
 
 .aboutme a:hover,
 .aboutme a:active {
   transform: scale(0.95);
-  background-color: #e1b12c;
-  color: #000;
+  background-color: var(--accent);
+  color: var(--bg);
 }
 
 .aboutme svg {
-  font-size: 24px;
+  font-size: var(--type-heading-sm);
 }
 
 /* MEDIA QUERIES */
 
-@media (width > 1058px) {
+@media (width > 66.125rem) {
   .container {
     height: 70vh;
   }
@@ -125,18 +131,18 @@
   .cta_container {
     width: 50%;
   }
-  .cta_container h1 {
-    font-size: 40px;
+  .cta_container h2 {
+    font-size: var(--type-title-lg);
   }
 
   .contact h2,
   .aboutme h2 {
-    font-size: 2rem;
+    font-size: var(--type-heading-lg);
   }
 
   .contact address p:first-child,
   .contact address p:last-child {
-    font-size: 22px;
+    font-size: var(--type-subheading);
   }
 
   .info_container {
@@ -144,27 +150,27 @@
   }
 }
 
-@media (width >= 750px) and (width <= 1058px) {
+@media (width >= 46.75rem) and (width <= 66.125rem) {
   .cta_container {
     width: 50%;
   }
 
-  .cta_container h1 {
-    font-size: 35px;
+  .cta_container h2 {
+    font-size: var(--type-title);
   }
 
   .contact h2,
   .aboutme h2 {
-    font-size: 30px;
+    font-size: var(--type-heading);
   }
 
   .contact address p:first-child,
   .contact address p:last-child {
-    font-size: 20px;
+    font-size: var(--type-subtitle);
   }
 }
 
-@media (width >= 450px) and (width < 750px) {
+@media (width >= 28.125rem) and (width < 46.75rem) {
   .cta_container {
     width: 60%;
   }

@@ -1,15 +1,13 @@
 import styles from "./ContactSection.module.css";
-import { constants } from "@/shared";
+import { SECTIONS } from "@/lib/site";
 import { ContactInfo } from "./components/ContactInfo";
 import { CallToAction } from "./components/CallToAction";
 
 export const ContactMe = () => {
-  const [, , , { href }] = constants.NAV_LINKS;
-
   return (
-    <footer id={href.replace("#", "")} className={styles.container}>
+    <footer id={SECTIONS.contact} className={styles.container}>
       <CallToAction />
-      <ContactInfo links={constants.EXTERNAL_LINKS} />
+      <ContactInfo />
     </footer>
   );
 };
