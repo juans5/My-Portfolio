@@ -1,30 +1,23 @@
+import { useText } from "@/i18n/useText";
 import s from "../ContactSection.module.css";
-import { motion } from "framer-motion";
 
 export const CallToAction = () => {
+  const t = useText();
   const phone = "573168505764";
-  const message = "Hola, vi tu portafolio y me gustaría hablar contigo";
 
-  const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(t.contact.message)}`;
   return (
-    <motion.div
-      className={s.cta_container}
-      whileHover={{
-        backgroundColor: "#e1b12c",
-        y: -10,
-        border: "1px",
-      }}
-    >
-      <h1>
+    <div className={s.cta_container}>
+      <h2>
         <a
           href={whatsappUrl}
-          title="Hablemos por WhatsApp"
+          title={t.contact.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
         >
-          ¿TRABAJAMOS JUNTOS?
+          {t.contact.cta}
         </a>
-      </h1>
-    </motion.div>
+      </h2>
+    </div>
   );
 };

@@ -1,33 +1,24 @@
-import { Suspense, lazy } from "react";
-import "./App.css";
-import { HeroSection } from "./features/hero/Hero";
-const ProjectSection = lazy(() =>
-  import("./features/projects/ProjectSection").then((module) => ({
-    default: module.ProjectSection,
-  })),
-);
+import { useLayoutEffect } from "react";
+import { Nav } from "@/features/nav/Nav";
+import { HeroSection } from "@/features/hero/Hero";
+import { ProjectSection } from "@/features/projects/ProjectSection";
+import { AboutMe } from "@/features/about/About";
+import { ContactMe } from "@/features/contact/Contact";
 
-const AboutMe = lazy(() =>
-  import("./features/about/About").then((module) => ({ default: module.AboutMe })),
-);
+export default function App() {
+  useLayoutEffect(() => {
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  }, []);
 
-const ContactMe = lazy(() =>
-  import("./features/contact/Contact").then((module) => ({ default: module.ContactMe })),
-);
-
-function App() {
   return (
     <>
+      <Nav />
       <HeroSection />
-      <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
-        <main>
-          <ProjectSection />
-          <AboutMe />
-        </main>
-        <ContactMe />
-      </Suspense>
+      <main>
+        <ProjectSection />
+        <AboutMe />
+      </main>
+      <ContactMe />
     </>
   );
 }
-
-export default App;
