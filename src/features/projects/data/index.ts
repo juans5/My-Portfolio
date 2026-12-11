@@ -1,1 +1,0 @@
-export { cardContent } from "./cardsData";

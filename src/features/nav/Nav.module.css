@@ -1,0 +1,78 @@
+.nav {
+  display: flex;
+  align-items: center;
+  position: fixed;
+  z-index: 2000;
+  inset: var(--space-2) 0 auto;
+  margin-inline: auto;
+  width: fit-content;
+  max-width: 100%;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.nav ul {
+  display: flex;
+  list-style: none;
+}
+
+.nav a {
+  --pad: clamp(var(--space-1), 2vw, var(--space-4));
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--pad);
+  color: var(--text);
+  font-size: var(--type-small);
+  text-decoration: none;
+}
+
+/* Enters from the left corner, leaves through the right one. */
+.nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--pad) 8px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--motion-sweep);
+}
+
+.nav a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (hover: hover) {
+  .nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+.nav select {
+  color-scheme: dark;
+  min-height: 44px;
+  padding-inline: var(--space-1);
+  background: var(--surface);
+  color: var(--text);
+  border: 0;
+  font: inherit;
+  font-size: var(--type-small);
+  cursor: pointer;
+}
+
+.nav option { background: var(--surface); color: var(--text); }
+.nav select:focus-visible { color: var(--accent); }
+
+@media (hover: hover) {
+  .nav select:hover { color: var(--accent); }
+}
+
+@media (width < 480px) {
+  .nav li:first-child { display: none; }
+  .nav a { --pad: var(--space-2); }
+}
