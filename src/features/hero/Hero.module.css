@@ -110,21 +110,43 @@
 .node:last-of-type { fill: var(--accent); }
 .traveler { display: none; }
 
-@media (width < 900px) and (min-height: 740px),
-       (min-width: 900px) and (min-height: 780px) {
-  .hero { grid-template-rows: minmax(150px, 1fr) auto; height: 100svh; }
-  .drawing { display: block; container-type: size; }
-  .diagram { width: min(100%, 420px, 244cqh); }
+.traces { display: none; }
+
+@media (width < 900px) {
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 74svh;
+  }
+  .role { font-size: min(var(--type-body), 4.6vw); }
+  .copy h1 { font-size: min(16.5vw, 24svh); }
+  .traces {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1;
+    mask-image: linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.3) 60%, transparent);
+  }
+  .pulse {
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-dasharray: 0.12 1;
+    stroke-dashoffset: 0.12;
+  }
 }
 
 @media (min-width: 900px) and (min-height: 780px) {
+  .hero { grid-template-rows: minmax(150px, 1fr) auto; height: 100svh; }
+  .drawing { display: block; container-type: size; }
   .diagram { width: min(48vw, 680px, 244cqh); }
   /* The drawing is scaled up here. non-scaling-stroke would break the dash animation. */
   .edges { stroke-width: 0.6; }
-}
-
-@media (max-width: 400px) {
-  .node { font-size: 16px; }
 }
 
 @media (min-width: 1360px) and (height < 780px) {
@@ -148,6 +170,14 @@
     offset-path: path("M36 76 H172 L205 33 H247 L290 76 H320");
     animation: travel 5s linear 1.6s infinite both;
   }
+}
+
+@media (width < 900px) and (prefers-reduced-motion: no-preference) {
+  .pulse { animation: pulse 6s linear 1s infinite; }
+}
+
+@keyframes pulse {
+  60%, to { stroke-dashoffset: -1; }
 }
 
 @keyframes draw {
