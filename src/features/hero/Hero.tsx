@@ -1,3 +1,4 @@
+import { HeroTraces } from "./HeroTraces";
 import { SystemDiagram } from "./SystemDiagram";
 import styles from "./Hero.module.css";
 import { useText } from "@/i18n/useText";
@@ -7,6 +8,7 @@ export function HeroSection() {
   const t = useText();
   return (
     <header id={SECTIONS.home} className={styles.hero}>
+      <HeroTraces />
       <div className={styles.drawing}><SystemDiagram /></div>
       <div className={styles.copy}>
         <p className={styles.role}>{t.hero.role}</p>
