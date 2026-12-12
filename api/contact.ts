@@ -1,6 +1,7 @@
 // Vercel function: receives the contact letter and emails it to Juan through Resend.
-// Needs RESEND_API_KEY in the Vercel project settings.
-const TO = "simontellez05@gmail.com";
+// Needs RESEND_API_KEY (and CONTACT_TO, the inbox) in the Vercel project settings.
+// Without a verified domain, Resend only delivers to the Resend account owner, so the inbox is configurable.
+const TO = process.env.CONTACT_TO || "simontellez05@gmail.com";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // ponytail: no rate limit; add one (e.g. Vercel firewall rule) if spam shows up.
