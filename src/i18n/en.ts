@@ -1,7 +1,7 @@
 export const en = {
   languageName: "English",
   meta: {
-    title: "Juan Simón Téllez | AI Software Developer",
+    title: "Juan Simón Téllez | Senior AI Software Developer · LLM Workflows",
     description: "I turn real problems into web products and AI systems."
   },
   nav: {
@@ -13,7 +13,7 @@ export const en = {
     contact: "Contact"
   },
   hero: {
-    role: "AI Software Developer & Problem Solver",
+    role: "Senior AI Software Developer · LLM Workflows",
     line: "I turn real problems into web products and AI systems.",
     primary: "Let's talk",
     secondary: "View CV"
@@ -57,7 +57,7 @@ export const en = {
   about: {
     eyebrow: "About me",
     title: "A bit about me.",
-    role: "Senior Software & AI Developer",
+    role: "Senior AI Software Developer · LLM Workflows",
     bio: "I mostly build solutions to problems I run into in my own daily life. Many of those systems start by helping me and end up being useful to other people too. I design the architecture, write the code with AI tools, and stay responsible for every decision.",
     time: "Local time in Bogotá",
     experience: "Experience",
