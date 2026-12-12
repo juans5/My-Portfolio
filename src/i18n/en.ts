@@ -1,7 +1,7 @@
 export const en = {
   languageName: "English",
   meta: {
-    title: "Juan Simón Téllez | AI Software Developer",
+    title: "Juan Simón Téllez | Senior AI Software Developer · LLM Workflows",
     description: "I turn real problems into web products and AI systems."
   },
   nav: {
@@ -13,7 +13,7 @@ export const en = {
     contact: "Contact"
   },
   hero: {
-    role: "AI Software Developer & Problem Solver",
+    role: "Senior AI Software Developer · LLM Workflows",
     line: "I turn real problems into web products and AI systems.",
     primary: "Let's talk",
     secondary: "View CV"
@@ -55,16 +55,39 @@ export const en = {
     }
   },
   about: {
-    title: "About me",
-    subtitle: "Full-stack developer | UX designer | Self-taught",
-    bio: "I started exploring software development without a set path. I spent much of my time building for the web, working through design challenges, adding features and refining the experience for users. I’ve learned mostly on my own through regular practice and online resources. I still enjoy learning and want to deepen my understanding of the field."
+    eyebrow: "About me",
+    title: "A bit about me.",
+    role: "Senior AI Software Developer · LLM Workflows",
+    bio: "I mostly build solutions to problems I run into in my own daily life. Many of those systems start by helping me and end up being useful to other people too. I design the architecture, write the code with AI tools, and stay responsible for every decision.",
+    time: "Local time in Bogotá",
+    experience: "Experience",
+    years: "3+ years",
+    onmo: "Building systems. At ONMO+, I built the landing page that is now the main entry point for selling the service.",
+    building: "Currently building",
+    inUse: "In daily use",
+    inDevelopment: "In development",
+    stack: "My stack",
+    howLabel: "How I work",
+    steps: ["Find a problem in my daily life", "Imagine a solution", "Design the architecture or learn how", "Build it", "Test it", "Reach an MVP"]
   },
   contact: {
-    cta: "Shall we work together?",
-    whatsapp: "Talk on WhatsApp",
-    message: "Hi, I saw your portfolio and would like to talk.",
+    eyebrow: "Contact",
+    title: "Write me a letter.",
     email: "Email",
-    phone: "Phone number",
-    links: "External links"
+    copy: "Copy address",
+    copied: "Copied!",
+    whatsapp: "Chat now",
+    whatsappMessage: "Hi, I saw your portfolio and would like to talk.",
+    linkedin: "Connect",
+    cv: "Download",
+    dear: "Dear Juan,",
+    name: "My name is",
+    message: "and I'd like to talk about",
+    reply: "You can reply to",
+    send: "Seal and send",
+    sending: "Sealing…",
+    sent: "Letter sent.",
+    thanks: "Thanks, {name}. I'll reply to {email}.",
+    error: "The letter couldn't be sent. Please try again or write to {email}."
   }
 };
