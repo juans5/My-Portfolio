@@ -8,6 +8,7 @@
 }
 
 .role {
+  text-wrap: balance;
   color: var(--accent);
   font-size: var(--type-body);
   font-weight: 500;
