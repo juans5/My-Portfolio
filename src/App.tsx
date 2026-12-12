@@ -17,8 +17,8 @@ export default function App() {
       <main>
         <ProjectSection />
         <AboutMe />
+        <ContactMe />
       </main>
-      <ContactMe />
     </>
   );
 }
