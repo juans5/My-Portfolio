@@ -57,16 +57,39 @@ export const it = {
     }
   },
   about: {
-    title: "Chi sono",
-    subtitle: "Sviluppatore full stack | UX designer | Autodidatta",
-    bio: "Ho iniziato a esplorare lo sviluppo software senza un percorso prestabilito. Ho dedicato gran parte del mio tempo allo sviluppo web, affrontando problemi di progettazione, aggiungendo funzionalità e curando sempre di più l’esperienza degli utenti. Ho imparato soprattutto da autodidatta, con la pratica costante e le risorse online. Continuo a studiare con la stessa voglia di crescere e approfondire le mie conoscenze."
+    eyebrow: "Chi sono",
+    title: "Un po’ di me.",
+    role: "Sviluppatore senior software e IA",
+    bio: "Creo soprattutto soluzioni ai problemi che incontro nella mia vita quotidiana. Molti di questi sistemi nascono per aiutare me e finiscono per essere utili anche ad altre persone. Progetto l’architettura, scrivo il codice con strumenti di IA e resto responsabile di ogni decisione.",
+    time: "Ora locale a Bogotá",
+    experience: "Esperienza",
+    years: "3+ anni",
+    onmo: "A costruire sistemi. In ONMO+ ho realizzato la landing page che oggi è il principale punto d’ingresso per vendere il servizio.",
+    building: "In costruzione",
+    inUse: "In uso ogni giorno",
+    inDevelopment: "In sviluppo",
+    stack: "I miei strumenti",
+    howLabel: "Come lavoro",
+    steps: ["Trovare un problema nella mia vita quotidiana", "Immaginare una soluzione", "Progettare l’architettura o imparare a farlo", "Costruirla", "Testarla", "Arrivare a un MVP"]
   },
   contact: {
-    cta: "Lavoriamo insieme?",
-    whatsapp: "Parliamone su WhatsApp",
-    message: "Ciao, ho visto il tuo portfolio e mi piacerebbe parlarne con te.",
-    email: "Indirizzo email",
-    phone: "Numero di telefono",
-    links: "Collegamenti esterni"
+    eyebrow: "Contatti",
+    title: "Scrivimi una lettera.",
+    email: "Email",
+    copy: "Copia indirizzo",
+    copied: "Copiato!",
+    whatsapp: "Scrivimi",
+    whatsappMessage: "Ciao, ho visto il tuo portfolio e vorrei parlarne.",
+    linkedin: "Collegati",
+    cv: "Scarica",
+    dear: "Caro Juan,",
+    name: "Mi chiamo",
+    message: "e vorrei parlare di",
+    reply: "Puoi rispondermi a",
+    send: "Sigilla e invia",
+    sending: "Sigillo…",
+    sent: "Lettera inviata.",
+    thanks: "Grazie, {name}. Ti risponderò a {email}.",
+    error: "Non è stato possibile inviare la lettera. Riprova o scrivimi a {email}."
   }
 } satisfies typeof en;

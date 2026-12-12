@@ -57,16 +57,39 @@ export const es = {
     }
   },
   about: {
-    title: "Sobre mí",
-    subtitle: "Desarrollador full stack | Diseñador UX | Autodidacta",
-    bio: "Empecé a explorar el desarrollo de software sin un rumbo fijo. Dediqué gran parte de mi tiempo al desarrollo web, resolviendo retos de diseño, incorporando funcionalidades y cuidando cada vez más la experiencia de uso. He aprendido principalmente por mi cuenta, con práctica constante y recursos en línea. Sigo aprendiendo con las mismas ganas de crecer y profundizar en este campo."
+    eyebrow: "Sobre mí",
+    title: "Un poco sobre mí.",
+    role: "Desarrollador senior de software e IA",
+    bio: "Me dedico sobre todo a crear soluciones para problemas que encuentro en mi propia vida diaria. Muchos de esos sistemas empiezan ayudándome a mí y terminan siendo útiles también para otras personas. Diseño la arquitectura, escribo el código con herramientas de IA y me hago responsable de cada decisión.",
+    time: "Hora local en Bogotá",
+    experience: "Experiencia",
+    years: "3+ años",
+    onmo: "Construyendo sistemas. En ONMO+ hice la landing page que hoy es la entrada principal para vender el servicio.",
+    building: "Construyendo ahora",
+    inUse: "En uso diario",
+    inDevelopment: "En desarrollo",
+    stack: "Mis herramientas",
+    howLabel: "Cómo trabajo",
+    steps: ["Encontrar un problema en mi día a día", "Imaginar una solución", "Diseñar la arquitectura o aprender a hacerlo", "Construirla", "Probarla", "Llegar a un MVP"]
   },
   contact: {
-    cta: "¿Trabajamos juntos?",
-    whatsapp: "Hablemos por WhatsApp",
-    message: "Hola, vi tu portafolio y me gustaría hablar contigo.",
-    email: "Correo electrónico",
-    phone: "Número de teléfono",
-    links: "Enlaces externos"
+    eyebrow: "Contacto",
+    title: "Escríbeme una carta.",
+    email: "Correo",
+    copy: "Copiar dirección",
+    copied: "¡Copiado!",
+    whatsapp: "Escríbeme",
+    whatsappMessage: "Hola, vi tu portafolio y me gustaría hablar.",
+    linkedin: "Conectar",
+    cv: "Descargar",
+    dear: "Querido Juan:",
+    name: "Me llamo",
+    message: "y me gustaría hablar sobre",
+    reply: "Puedes responderme a",
+    send: "Sellar y enviar",
+    sending: "Sellando…",
+    sent: "Carta enviada.",
+    thanks: "Gracias, {name}. Te responderé a {email}.",
+    error: "No se pudo enviar la carta. Inténtalo de nuevo o escríbeme a {email}."
   }
 } satisfies typeof en;

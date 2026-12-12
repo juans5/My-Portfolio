@@ -57,16 +57,39 @@ export const fr = {
     }
   },
   about: {
-    title: "À propos de moi",
-    subtitle: "Développeur full stack | Designer UX | Autodidacte",
-    bio: "J’ai commencé à explorer le développement logiciel sans suivre de parcours précis. J’ai consacré une grande partie de mon temps au développement web, à résoudre des problèmes de conception, à ajouter des fonctionnalités et à améliorer l’expérience des utilisateurs. J’ai surtout appris en autodidacte, grâce à une pratique régulière et à des ressources en ligne. Aujourd’hui encore, j’ai la même envie de progresser et d’approfondir mes connaissances."
+    eyebrow: "À propos",
+    title: "Un peu sur moi.",
+    role: "Développeur senior logiciel et IA",
+    bio: "Je crée surtout des solutions aux problèmes que je rencontre dans ma propre vie quotidienne. Beaucoup de ces systèmes commencent par m’aider et finissent par être utiles à d’autres personnes. Je conçois l’architecture, j’écris le code avec des outils d’IA et je reste responsable de chaque décision.",
+    time: "Heure locale à Bogotá",
+    experience: "Expérience",
+    years: "3+ ans",
+    onmo: "À construire des systèmes. Chez ONMO+, j’ai réalisé la landing page qui est aujourd’hui la principale porte d’entrée pour vendre le service.",
+    building: "En construction",
+    inUse: "Utilisé chaque jour",
+    inDevelopment: "En développement",
+    stack: "Mes outils",
+    howLabel: "Ma méthode",
+    steps: ["Repérer un problème dans mon quotidien", "Imaginer une solution", "Concevoir l’architecture ou apprendre à le faire", "Développer la solution", "La tester", "Aboutir à un MVP"]
   },
   contact: {
-    cta: "Et si on travaillait ensemble ?",
-    whatsapp: "Discuter sur WhatsApp",
-    message: "Bonjour, j’ai vu votre portfolio et j’aimerais échanger avec vous.",
-    email: "Adresse e-mail",
-    phone: "Numéro de téléphone",
-    links: "Liens externes"
+    eyebrow: "Contact",
+    title: "Écrivez-moi une lettre.",
+    email: "E-mail",
+    copy: "Copier l’adresse",
+    copied: "Copié !",
+    whatsapp: "Discuter",
+    whatsappMessage: "Bonjour, j’ai vu votre portfolio et j’aimerais en parler.",
+    linkedin: "Se connecter",
+    cv: "Télécharger",
+    dear: "Cher Juan,",
+    name: "Je m’appelle",
+    message: "et j’aimerais parler de",
+    reply: "Vous pouvez me répondre à",
+    send: "Cacheter et envoyer",
+    sending: "Cachetage…",
+    sent: "Lettre envoyée.",
+    thanks: "Merci, {name}. Je vous répondrai à {email}.",
+    error: "La lettre n’a pas pu être envoyée. Réessayez ou écrivez-moi à {email}."
   }
 } satisfies typeof en;
