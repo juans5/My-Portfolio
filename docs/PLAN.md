@@ -66,49 +66,61 @@ Rules:
 ### Phase 2: Redesign
 
 - [x] **7. Hero:** name and role in display type, one line of value, two actions (see projects, contact). One background effect instead of 9 endless particle layers.
-- [ ] **8. Navigation:** quiet text links, active section marked, one gold contact button. Mobile targets at least 44px (now 26px high, 10px text).
+- [x] **8. Navigation:** quiet text links, active section marked, one gold contact button. Mobile targets at least 44px (now 26px high, 10px text).
 - [x] **9. Projects:** replace the carousel with full-width stacked case studies. Removes the resize bug and the hidden third project.
 - [x] **10. Project content:** problem, my role, result, visible stack, live demo and code links. Replace the ChatBot login screenshot.
-- [ ] **11. About:** real heading text, photo, short bio, 3 facts, timeline from the CV. The bio still says "hace un año".
-- [ ] **12. Stack:** grouped list with names, not mystery icons. Fix Zustand, which is missing from Memorama because tech id 9 is commented out.
+- [x] **11. About:** bento grid with bio, Bogotá clock, experience, current projects, stack and work flow (PR #4). A photo could still be added.
+- [x] **12. Stack:** named tools in the About orbit card; Memorama was removed.
 - [x] **13. Languages:** everything in English by default. A selector switches the content to Spanish, French or Italian and remembers the choice. Typed dictionaries in `src/i18n/`, no library.
 
 ### Phase 3: Motion and media
 
-- [ ] **14. Hero entrance:** headline lines rise from a mask, once, under 1 second.
-- [ ] **15. Projects on scroll:** each screenshot scales from 0.92 to 1 and its text follows. Use Framer Motion `useScroll`.
+- [x] **14. Hero entrance:** headline lines rise from a mask, once, under 1 second.
+- [x] **15. Projects on scroll:** stacked card deck at all sizes (PR #3), with a reading hold per card (PR #5).
 - [ ] **16. Hero video (optional, Higgsfield):** one silent 6–8s abstract loop, under 2 MB, poster image first, off on mobile and reduced motion.
 - [ ] **17. Project previews:** 5–8s real screen recordings that play in view. Not AI video: recruiters need to see the real product.
 
-### Phase 4: Contact form and database
+### Phase 4: Contact
 
-- [ ] **18. Form:** name, email, message. Visible labels, errors beside fields, loading, success and failure states. Typed text survives a failure.
-- [ ] **19. Backend:** `api/contact.ts` on Vercel, Postgres on Neon, email through Resend. Details below.
+- [x] **18. Form:** "Write me a letter" with fold-and-fly animation, error state that keeps the draft, icon tiles (PRs #4, #5).
+- [x] **19. Backend:** `api/contact.ts` on Vercel, email through Resend. Neon was skipped: Resend's log is enough for now.
 
 ### Phase 5: Launch
 
-- [ ] **20. SEO and quality:** title, description, Open Graph image, favicon, one `h1`, image `alt`, clickable email and phone, WebP images. Keyboard pass, 375/768/1440px check, Lighthouse run.
+- [ ] **20. SEO and quality:** favicon and Open Graph image done; still to do: meta description per language, Lighthouse run, check Safari, Firefox and a real phone.
 
-## Contact backend
+## Status, December 2026
 
-```sql
-create table contact_messages (
-  id bigint generated always as identity primary key,
-  name text not null check (char_length(name) between 2 and 80),
-  email text not null check (char_length(email) <= 254),
-  message text not null check (char_length(message) between 10 and 2000),
-  ip_hash text not null,
-  created_at timestamptz not null default now()
-);
-create index on contact_messages (ip_hash, created_at);
-```
+Done and live: hero, projects deck, About bento grid, Contact letter, 4 languages, CV (one page, "Senior AI Software Developer · LLM Workflows").
 
-- Validate on the server with the same rules as the client. Parameterized queries only.
-- Spam: hidden honeypot field, and at most 3 messages per `ip_hash` per hour. Hash the IP with a secret salt.
-- Save first, then send the email. If the email fails, log it and still return success, because the message is stored.
-- Escape user text in the email. Set `replyTo` to the visitor, never `from`.
-- Secrets only in Vercel environment variables, never with a `VITE_` prefix.
-- One test file for validation and the rate limit.
+### Still to do
+
+- [x] **Favicon and Open Graph image** (item 20). Highest value for the least work: every shared link shows them.
+- [x] **Navigation** (item 8): mark the active section, 44px tap targets on phones.
+- [x] **Hero entrance** (item 14).
+- [ ] **Setrace screenshots with real data.** The Progress screen in the card says "No data yet".
+- [ ] **Spam limit on the contact form:** a Vercel firewall rule, at most 3 letters per IP per hour. Add it in the Vercel dashboard: Firewall, New rule, path `/api/contact`, rate limit 3 per hour by IP.
+- [ ] **Custom domain** (for example juansimon.dev). Looks professional, and once verified in Resend the letters can go to simontellez05@gmail.com instead of the Resend account inbox (`CONTACT_TO` in Vercel).
+- [x] **Spanish CV** (`docs/cv/cv-es.html` → PDF), linked when the site is in Spanish.
+- [x] **Clean up:** delete `public/designs/` (local only, ignored by git).
+- [x] **Vercel Analytics:** code added. Turn it on in the Vercel dashboard (project, Analytics, Enable) so data is collected.
+
+### Creative ideas
+
+- [ ] **"Ask my AI" chat:** a small assistant that answers recruiters' questions about Juan from the CV and project data (Claude API, short answers, rate limited). It shows the "LLM Workflows" title instead of just claiming it.
+- [ ] **"How this site was built" page:** the architect + builder workflow (Claude designs and reviews, ChatGPT/Codex builds), with real briefs and before/after screenshots. Strong proof of AI workflow skills.
+- [ ] **Case study page per project:** problem, architecture diagram, decisions, what AI did and what Juan decided, results.
+- [ ] **Live "currently building" card:** latest commit per project from the GitHub API, so the About card is never stale.
+- [ ] **Command palette (Ctrl+K):** jump to sections, copy email, open CV, switch language.
+- [ ] **Custom 404 page** in the same style, with the gold lines from the hero.
+- [ ] **Writing section:** short notes on Claude skills, MCP servers, agents and sub-agents. Good for search and for LinkedIn posts.
+- [ ] **Small easter egg:** a hidden terminal (type `help`) with a few commands about Juan.
+
+## Contact backend (as built)
+
+- `api/contact.ts` validates name (≤100), email, message (≤3000) and a hidden honeypot field, then sends through the Resend REST API with `reply_to` set to the visitor.
+- Vercel variables: `RESEND_API_KEY` (send-only key) and `CONTACT_TO` (the inbox). Locally the same values live in `.env`, which git ignores.
+- Without a verified domain Resend only delivers to the Resend account's own address, so `CONTACT_TO` must stay that address until a domain is verified.
 
 ## Definition of done, every phase
 
