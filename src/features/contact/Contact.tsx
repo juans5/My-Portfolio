@@ -1,7 +1,7 @@
 import { useState, type ComponentType, type FormEvent } from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import { FiArrowUpRight, FiCheck, FiMail } from "react-icons/fi";
-import { useText } from "@/i18n/useText";
+import { useLanguage, useText } from "@/i18n/useText";
 import { EXTERNAL_LINKS, SECTIONS } from "@/lib/site";
 import styles from "./Contact.module.css";
 
@@ -30,6 +30,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function ContactMe() {
   const t = useText().contact;
+  const { language } = useLanguage();
   const [stage, setStage] = useState<Stage>("writing");
   const [failed, setFailed] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -91,7 +92,7 @@ export function ContactMe() {
             <Tile href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t.whatsappMessage)}`} icon={FaWhatsapp} label="WhatsApp" action={t.whatsapp} />
             <Tile href={EXTERNAL_LINKS.linkedin.href} icon={EXTERNAL_LINKS.linkedin.icon} label="LinkedIn" action={t.linkedin} />
             <Tile href={EXTERNAL_LINKS.github.href} icon={EXTERNAL_LINKS.github.icon} label="GitHub" action={t.github} />
-            <Tile href={EXTERNAL_LINKS.cv.href} icon={EXTERNAL_LINKS.cv.icon} label="CV" action={t.cv} />
+            <Tile href={EXTERNAL_LINKS.cv.href(language)} icon={EXTERNAL_LINKS.cv.icon} label="CV" action={t.cv} />
           </div>
 
           <div className={styles.stage} data-stage={stage}>
