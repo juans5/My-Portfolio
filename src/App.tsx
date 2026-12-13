@@ -6,6 +6,10 @@ import { ProjectSection } from "@/features/projects/ProjectSection";
 import { AboutMe } from "@/features/about/About";
 import { ContactMe } from "@/features/contact/Contact";
 
+import { ChapterLabel } from "@/features/story/ChapterLabel";
+import { StoryThread } from "@/features/story/StoryThread";
+import styles from "@/features/story/Story.module.css";
+
 export default function App() {
   useLayoutEffect(() => {
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
@@ -14,11 +18,12 @@ export default function App() {
   return (
     <>
       <Nav />
-      <HeroSection />
-      <main>
-        <ProjectSection />
-        <AboutMe />
-        <ContactMe />
+      <main className={styles.story}>
+        <StoryThread />
+        <HeroSection chapter={<ChapterLabel index={0} />} />
+        <ProjectSection chapter={<ChapterLabel index={1} />} />
+        <AboutMe chapter={<ChapterLabel index={2} />} />
+        <ContactMe chapter={<ChapterLabel index={3} />} />
       </main>
       <Analytics />
     </>
