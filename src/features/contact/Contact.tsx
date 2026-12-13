@@ -1,10 +1,28 @@
-import { useState, type FormEvent } from "react";
+import { useState, type ComponentType, type FormEvent } from "react";
+import { FaWhatsapp } from "react-icons/fa";
+import { FiArrowUpRight, FiCheck, FiMail } from "react-icons/fi";
 import { useText } from "@/i18n/useText";
 import { EXTERNAL_LINKS, SECTIONS } from "@/lib/site";
 import styles from "./Contact.module.css";
 
 const CONTACT_EMAIL = "simontellez05@gmail.com";
 const WHATSAPP = "573133594260";
+
+type Icon = ComponentType<{ "aria-hidden"?: boolean }>;
+
+function Badge({ icon: Glyph }: { icon: Icon }) {
+  return <span className={styles.badge}><Glyph aria-hidden /></span>;
+}
+
+function Tile({ href, icon, label, action }: { href: string; icon: Icon; label: string; action: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      <Badge icon={icon} />
+      <FiArrowUpRight className={styles.arrow} aria-hidden />
+      <span><small>{label}</small><b>{action}</b></span>
+    </a>
+  );
+}
 
 type Stage = "writing" | "sending" | "folding" | "flying" | "sent";
 
@@ -66,19 +84,14 @@ export function ContactMe() {
           if (target.matches(":focus-visible")) target.scrollIntoView({ block: "nearest", behavior: "instant" });
         }}>
           <div className={styles.quick}>
-            <button type="button" onClick={copyEmail}>
-              <small>{t.email}</small>
-              <b aria-live="polite">{copied ? t.copied : t.copy}</b>
+            <button type="button" className={styles.wideTile} onClick={copyEmail}>
+              <Badge icon={copied ? FiCheck : FiMail} />
+              <span><small>{t.email}</small><b>{CONTACT_EMAIL.replace(/@.*/, "@")}<wbr />{CONTACT_EMAIL.replace(/.*@/, "")}</b><em aria-live="polite">{copied ? t.copied : t.copy}</em></span>
             </button>
-            <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t.whatsappMessage)}`} target="_blank" rel="noopener noreferrer">
-              <small>WhatsApp</small><b>{t.whatsapp}</b><span aria-hidden="true">↗</span>
-            </a>
-            <a href={EXTERNAL_LINKS.linkedin.href} target="_blank" rel="noopener noreferrer">
-              <small>LinkedIn</small><b>{t.linkedin}</b><span aria-hidden="true">↗</span>
-            </a>
-            <a href={EXTERNAL_LINKS.cv.href} target="_blank" rel="noopener noreferrer">
-              <small>CV</small><b>{t.cv}</b><span aria-hidden="true">↗</span>
-            </a>
+            <Tile href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t.whatsappMessage)}`} icon={FaWhatsapp} label="WhatsApp" action={t.whatsapp} />
+            <Tile href={EXTERNAL_LINKS.linkedin.href} icon={EXTERNAL_LINKS.linkedin.icon} label="LinkedIn" action={t.linkedin} />
+            <Tile href={EXTERNAL_LINKS.github.href} icon={EXTERNAL_LINKS.github.icon} label="GitHub" action={t.github} />
+            <Tile href={EXTERNAL_LINKS.cv.href} icon={EXTERNAL_LINKS.cv.icon} label="CV" action={t.cv} />
           </div>
 
           <div className={styles.stage} data-stage={stage}>
