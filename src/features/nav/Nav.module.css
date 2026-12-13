@@ -41,6 +41,8 @@
   transition: transform var(--motion-sweep);
 }
 
+.nav a[aria-current="true"] { color: var(--accent); }
+
 .nav a:focus-visible::after {
   transform: scaleX(1);
   transform-origin: left;
@@ -73,6 +75,5 @@
 }
 
 @media (width < 480px) {
-  .nav li:first-child { display: none; }
-  .nav a { --pad: var(--space-2); }
+  .nav a { --pad: clamp(3px, 1vw, 5px); white-space: nowrap; }
 }
