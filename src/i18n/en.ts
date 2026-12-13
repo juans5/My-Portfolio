@@ -1,4 +1,5 @@
 export const en = {
+  chapters: ["Idea","Build","Person","Letter"],
   languageName: "English",
   meta: {
     title: "Juan Simón Téllez | Senior AI Software Developer · LLM Workflows",

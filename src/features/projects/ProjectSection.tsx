@@ -1,10 +1,11 @@
+import type { ReactElement } from "react";
 import { useText } from "@/i18n/useText";
 import { SECTIONS } from "@/lib/site";
 import { ProjectDeck } from "./ProjectDeck";
 import { featuredProjects } from "./projects.data";
 import styles from "./ProjectSection.module.css";
 
-export function ProjectSection() {
+export function ProjectSection({ chapter }: { chapter: ReactElement }) {
   const { nav, projects } = useText();
   const cards = featuredProjects.map(({ id, image, href }) => {
     const project = projects[id];
@@ -42,6 +43,7 @@ export function ProjectSection() {
 
   return (
     <section id={SECTIONS.projects} className={styles.projects} aria-labelledby="projects-heading">
+      {chapter}
       <h2 id="projects-heading" className={styles.heading}>{nav.projects}</h2>
       <ProjectDeck>{cards}</ProjectDeck>
     </section>
