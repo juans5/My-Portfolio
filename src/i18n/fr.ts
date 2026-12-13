@@ -81,6 +81,7 @@ export const fr = {
     whatsapp: "Discuter",
     whatsappMessage: "Bonjour, j’ai vu votre portfolio et j’aimerais en parler.",
     linkedin: "Se connecter",
+    github: "Voir mon code",
     cv: "Télécharger",
     dear: "Cher Juan,",
     name: "Je m’appelle",

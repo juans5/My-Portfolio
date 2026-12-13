@@ -20,6 +20,8 @@
   --card-height: 600px;
   --card-padding: 1.25rem;
   --card-radius: 24px;
+  /* Scroll distance a pinned card stays fully readable before the next one rises. */
+  --card-hold: 45svh;
   --pile-edges: calc(2 * var(--card-step));
   /* Centered under the nav. A card taller than the screen pins only once its end is visible. */
   --pile-top: min(
@@ -174,6 +176,7 @@
 @media (min-width: 720px) {
   .deck {
     --card-step: 20px;
+    --card-hold: 30svh;
     --card-height: clamp(480px, 100svh - var(--nav-clearance) - var(--pile-edges) - 2 * var(--space-5), 580px);
     --card-padding: clamp(1.5rem, 3vw, 3rem);
     --card-radius: 28px;
@@ -229,6 +232,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .card { position: sticky; }
+  .card:not(:last-child) { margin-bottom: var(--card-hold); }
   .deck::after { content: ""; display: block; height: clamp(5rem, 18vh, 12rem); }
 }
 

@@ -79,6 +79,7 @@ export const en = {
     whatsapp: "Chat now",
     whatsappMessage: "Hi, I saw your portfolio and would like to talk.",
     linkedin: "Connect",
+    github: "See my code",
     cv: "Download",
     dear: "Dear Juan,",
     name: "My name is",
