@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import { useEffect, useState, type PointerEvent, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useText } from "@/i18n/useText";
@@ -52,7 +53,7 @@ function Card({ className = "", index, label, children }: { className?: string; 
   );
 }
 
-export function AboutMe() {
+export function AboutMe({ chapter }: { chapter: ReactElement }) {
   const t = useText().about;
   const [[hours, minutes], setTime] = useState(bogotaTime);
 
@@ -64,9 +65,10 @@ export function AboutMe() {
   return (
     <section id={SECTIONS.about} className={styles.section} aria-labelledby="about-heading">
       <div className={styles.inner}>
+        {chapter}
         <p className={styles.eyebrow}>{t.eyebrow}</p>
         <h2 id="about-heading" className={styles.heading}>{t.title}</h2>
-        <div className={styles.bento}>
+        <div data-story-grid className={styles.bento}>
           <Card index={0} className={styles.intro}>
             <div className={styles.mono} aria-hidden="true">JS</div>
             <small>{t.role}</small>

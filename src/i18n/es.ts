@@ -1,6 +1,7 @@
 import { en } from "./en";
 
 export const es = {
+  chapters: ["Idea","Construcción","Persona","Carta"],
   languageName: "Español",
   meta: {
     title: "Juan Simón Téllez | Senior AI Software Developer · LLM Workflows",

@@ -1,19 +1,29 @@
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useMouseParallax } from "./useMouseParallax";
 import styles from "./Hero.module.css";
 
-// Seven lines start spread out, turn 45 degrees and continue as one tight bundle.
-const traces = Array.from({ length: 7 }, (_, i) => {
-  const start = 20 + i * 44;
-  const end = 302 + i * 9;
-  const turn = start - 60 - i * 14;
-  return `M${start} -60 V${turn} L${end} ${turn + end - start} V900`;
+const strands = Array.from({ length: 6 }, (_, i) => {
+  const x = 30 + i * 68;
+  return `M ${x} 0 C ${x} 115, 0 170, 0 240`;
 });
 
-/** Backdrop for small screens, where the labelled diagram does not fit. */
 export function HeroTraces() {
+  const { x, y } = useMouseParallax();
+  // Anchor the transform at the junction. At 240px high, these bounds move
+  // the far ends by at most 12px while the meeting point stays fixed.
+  const skewX = useTransform(x, value => Math.atan(value / 240) * 180 / Math.PI);
+  const scaleY = useTransform(y, value => 1 + value / 240);
   return (
-    <svg className={styles.traces} viewBox="0 0 375 700" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
-      {traces.map(d => <path key={d} d={d} />)}
-      <path className={styles.pulse} d={traces[3]} pathLength={1} />
-    </svg>
+    <span data-story-origin className={styles.origin} aria-hidden="true">
+      <motion.svg viewBox="0 0 420 240" style={{ skewX, scaleY }} className={styles.traces}>
+        <g>{strands.map(d => <path key={d} d={d} pathLength={1} />)}</g>
+      </motion.svg>
+    </span>
   );
+}
+
+export function ScrollCue() {
+  const { scrollY } = useScroll();
+  const opacity = useTransform(scrollY, [0, 24], [1, 0]);
+  return <motion.span className={styles.cue} aria-hidden="true" style={{ opacity }} />;
 }

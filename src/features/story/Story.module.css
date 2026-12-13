@@ -1,0 +1,28 @@
+.story { position: relative; isolation: isolate; }
+.chapter {
+  max-width: 1100px;
+  margin: 0 auto var(--space-3);
+  font: 500 .7rem/16px var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: var(--muted);
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  fill: none;
+  stroke: var(--accent);
+}
+.line { stroke-opacity: .64; }
+.ring { fill: var(--bg); }
+.tip { fill: var(--accent); stroke: none; filter: drop-shadow(0 0 3px var(--accent)); }
+@media (prefers-reduced-motion: no-preference) {
+  .tip { animation: arrive .55s ease-out 1.74s both, breathe 4s ease-in-out 2.29s infinite; }
+}
+@keyframes arrive { from { opacity: 0; } 70% { opacity: 1; } to { opacity: .7; } }
+@keyframes breathe { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }

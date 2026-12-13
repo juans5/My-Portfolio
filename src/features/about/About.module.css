@@ -275,3 +275,4 @@
   color: var(--muted);
   font-weight: 400;
 }
+[data-story-lit] > :first-child { outline: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
