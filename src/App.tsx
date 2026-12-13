@@ -1,4 +1,5 @@
 import { useLayoutEffect } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { Nav } from "@/features/nav/Nav";
 import { HeroSection } from "@/features/hero/Hero";
 import { ProjectSection } from "@/features/projects/ProjectSection";
@@ -19,6 +20,7 @@ export default function App() {
         <AboutMe />
         <ContactMe />
       </main>
+      <Analytics />
     </>
   );
 }
