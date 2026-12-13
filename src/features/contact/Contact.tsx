@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import { useState, type ComponentType, type FormEvent } from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import { FiArrowUpRight, FiCheck, FiMail } from "react-icons/fi";
@@ -28,7 +29,7 @@ type Stage = "writing" | "sending" | "folding" | "flying" | "sent";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export function ContactMe() {
+export function ContactMe({ chapter }: { chapter: ReactElement }) {
   const t = useText().contact;
   const { language } = useLanguage();
   const [stage, setStage] = useState<Stage>("writing");
@@ -79,6 +80,7 @@ export function ContactMe() {
   return (
     <section id={SECTIONS.contact} className={styles.section} aria-labelledby="contact-heading">
       <div className={styles.inner}>
+        {chapter}
         <p className={styles.eyebrow}>{t.eyebrow}</p>
         <h2 id="contact-heading" className={styles.heading}>{t.title}</h2>
         <div className={styles.split} onFocusCapture={({ target }) => {
@@ -96,7 +98,7 @@ export function ContactMe() {
           </div>
 
           <div className={styles.stage} data-stage={stage}>
-            <form className={styles.paper} onSubmit={send} inert={folded}>
+            <form data-story-letter className={styles.paper} onSubmit={send} inert={folded}>
               <h3>{t.dear}</h3>
               <label>{t.name}<input name="name" required maxLength={100} autoComplete="name" /></label>
               <label>{t.message}<textarea name="message" rows={3} required maxLength={3000} /></label>

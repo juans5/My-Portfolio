@@ -1,6 +1,4 @@
 import { useText } from "@/i18n/useText";
-import { motion } from "framer-motion";
-import { useMouseParallax } from "./useMouseParallax";
 import styles from "./Hero.module.css";
 
 const nodes = [
@@ -21,9 +19,8 @@ const edges = [
 
 export function SystemDiagram() {
   const t = useText();
-  const { x, y } = useMouseParallax();
   return (
-    <motion.svg className={styles.diagram} viewBox="-8 0 372 152" aria-hidden="true" style={{ x, y }}>
+    <svg className={styles.diagram} viewBox="-8 0 372 152" aria-hidden="true">
       <g className={styles.edges}>
         {edges.map(({ d, start, duration }) => (
           <path key={d} d={d} pathLength={1}
@@ -37,7 +34,6 @@ export function SystemDiagram() {
           <text y="-11" textAnchor="middle">{t.diagram[label]}</text>
         </g>
       ))}
-      <circle className={styles.traveler} r="2.5" />
-    </motion.svg>
+    </svg>
   );
 }
