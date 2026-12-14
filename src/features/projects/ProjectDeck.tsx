@@ -12,7 +12,8 @@ function DeckCard({ index, marker, scale, shade, onFocus, children }: {
   children: ReactElement;
 }) {
   // The zero-height anchor stays in flow as the card pins below it.
-  const { ref, style } = useScrollDrift<HTMLDivElement>({ x: 60, y: 40, rotate: 2 });
+  // No diagonal entrance on touch: it shook the big sticky cards under a finger.
+  const { ref, style } = useScrollDrift<HTMLDivElement>({ x: 60, y: 40, rotate: 2, onTouch: false });
   const pin = `calc(var(--pile-top) + ${index} * var(--card-step))`;
   return (
     <>

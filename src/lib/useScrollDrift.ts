@@ -3,17 +3,21 @@ import { useMotionValue, useScroll, useTransform } from "framer-motion";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const phone = matchMedia("(width < 720px)");
+// Touch screens scroll on the compositor while these transforms update a frame
+// later on the main thread, so large elements visibly shake under a finger.
+const touch = matchMedia("(pointer: coarse)");
 // Read snapshots separately so a resize measurement can't consume a
 // pending preference change on the lists delivering change events.
-const queries = [matchMedia(reduced.media), matchMedia(phone.media)];
+const queries = [matchMedia(reduced.media), matchMedia(phone.media), matchMedia(touch.media)];
 
 function subscribe(update: () => void) {
   queries.forEach(query => query.addEventListener("change", update));
   return () => queries.forEach(query => query.removeEventListener("change", update));
 }
 
-export function useMotionScale() {
-  return useSyncExternalStore(subscribe, () => reduced.matches ? 0 : phone.matches ? 0.5 : 1);
+export function useMotionScale(onTouch = true) {
+  return useSyncExternalStore(subscribe, () =>
+    reduced.matches || (!onTouch && touch.matches) ? 0 : phone.matches ? 0.5 : 1);
 }
 
 export function entranceRange(top: number, height: number) {
@@ -25,11 +29,11 @@ export function entranceRange(top: number, height: number) {
   return { start, end, outline: start + (end - start) * 0.58 };
 }
 
-type Drift = { x: number; y?: number; rotate?: number; delay?: number; settle?: "center" | "start" | "outline" };
+type Drift = { x: number; y?: number; rotate?: number; delay?: number; settle?: "center" | "start" | "outline"; onTouch?: boolean };
 
-export function useScrollDrift<T extends HTMLElement>({ x, y = 0, rotate = 0, delay = 0, settle = "center" }: Drift) {
+export function useScrollDrift<T extends HTMLElement>({ x, y = 0, rotate = 0, delay = 0, settle = "center", onTouch = true }: Drift) {
   const ref = useRef<T>(null);
-  const scale = useMotionScale();
+  const scale = useMotionScale(onTouch);
   const { scrollY } = useScroll();
   const range = useMotionValue({ start: 0, end: 1, outline: 1 });
 
