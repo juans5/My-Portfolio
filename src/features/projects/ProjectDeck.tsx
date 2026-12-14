@@ -1,6 +1,6 @@
 import { useRef, type FocusEvent, type ReactElement, type Ref } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { useScrollDrift } from "@/lib/useScrollDrift";
+import { useMotionScale, useScrollDrift } from "@/lib/useScrollDrift";
 import styles from "./ProjectSection.module.css";
 
 function DeckCard({ index, marker, scale, shade, onFocus, children }: {
@@ -12,7 +12,6 @@ function DeckCard({ index, marker, scale, shade, onFocus, children }: {
   children: ReactElement;
 }) {
   // The zero-height anchor stays in flow as the card pins below it.
-  // No diagonal entrance on touch: it shook the big sticky cards under a finger.
   const { ref, style } = useScrollDrift<HTMLDivElement>({ x: 60, y: 40, rotate: 2, onTouch: false });
   const pin = `calc(var(--pile-top) + ${index} * var(--card-step))`;
   return (
@@ -32,6 +31,9 @@ function DeckCard({ index, marker, scale, shade, onFocus, children }: {
 }
 
 export function ProjectDeck({ children }: { children: ReactElement[] }) {
+  // On touch, let native sticky positioning own the cards throughout the
+  // gesture. The shade still gives the stack depth without moving the text.
+  const scaleCards = useMotionScale(false) !== 0;
   // Each range starts when its card touches the previous card and ends when it pins.
   const first = useRef<HTMLDivElement>(null);
   const second = useRef<HTMLDivElement>(null);
@@ -62,7 +64,8 @@ export function ProjectDeck({ children }: { children: ReactElement[] }) {
     <div data-story-deck className={styles.deck}>
       {children.map((content, index) => (
         <DeckCard key={content.key} index={index} marker={markers[index]}
-          scale={[firstScale, secondScale, 1][index]} shade={[firstShade, secondShade][index]}
+          scale={scaleCards ? [firstScale, secondScale, 1][index] : 1}
+          shade={[firstShade, secondShade][index]}
           onFocus={event => uncover(event, index)}>
           {content}
         </DeckCard>
