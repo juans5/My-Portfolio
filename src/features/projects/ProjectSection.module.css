@@ -23,12 +23,12 @@
   --card-padding: 1.25rem;
   --card-radius: 24px;
   /* Scroll distance a pinned card stays fully readable before the next one rises. */
-  --card-hold: 45svh;
+  --card-hold: calc(var(--story-height) * .45);
   --pile-edges: calc(2 * var(--card-step));
   /* Centered under the nav. A card taller than the screen pins only once its end is visible. */
   --pile-top: min(
-    (100svh + var(--nav-clearance) - var(--card-height) - var(--pile-edges)) / 2,
-    100svh - var(--card-height) - var(--pile-edges) - var(--space-3)
+    (var(--story-height) + var(--nav-clearance) - var(--card-height) - var(--pile-edges)) / 2,
+    var(--story-height) - var(--card-height) - var(--pile-edges) - var(--space-3)
   );
 }
 
@@ -184,8 +184,8 @@
 @media (min-width: 720px) {
   .deck {
     --card-step: 20px;
-    --card-hold: 30svh;
-    --card-height: clamp(480px, 100svh - var(--nav-clearance) - var(--pile-edges) - 2 * var(--space-5), 580px);
+    --card-hold: calc(var(--story-height) * .3);
+    --card-height: clamp(480px, var(--story-height) - var(--nav-clearance) - var(--pile-edges) - 2 * var(--space-5), 580px);
     --card-padding: clamp(1.5rem, 3vw, 3rem);
     --card-radius: 28px;
   }
@@ -241,7 +241,14 @@
 @media (prefers-reduced-motion: no-preference) {
   .card { position: sticky; }
   .card:not(:last-child) { margin-bottom: var(--card-hold); }
-  .deck::after { content: ""; display: block; height: clamp(5rem, 18vh, 12rem); }
+  .deck::after { content: ""; display: block; height: clamp(5rem, var(--story-height) * .18, 12rem); }
+}
+
+/* Sticky includes its trailing margin when it reaches the deck boundary.
+   Put the mobile reading gap before the next anchor so the pile exits together. */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .card:not(:last-child) { margin-bottom: 0; }
+  .card + .anchor { margin-top: var(--card-hold); }
 }
 
 @media (prefers-reduced-motion: reduce) {

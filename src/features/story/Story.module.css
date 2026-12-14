@@ -1,4 +1,10 @@
-.story { position: relative; isolation: isolate; overflow-x: clip; }
+.story {
+  --story-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+.viewport { position: absolute; height: 100svh; width: 0; visibility: hidden; }
 .chapter {
   max-width: 1100px;
   margin: 0 auto var(--space-3);
@@ -21,8 +27,36 @@
 .line { stroke-opacity: .64; }
 .ring { fill: var(--bg); }
 .tip { fill: var(--accent); stroke: none; filter: drop-shadow(0 0 3px var(--accent)); }
+/* Clip the tail at the chapter node without introducing a scroll container. */
+.rail {
+  position: absolute;
+  z-index: -2; /* The SVG's chapter ring sits above the tail. */
+  pointer-events: none;
+  width: 1px;
+  clip-path: inset(-4px -12px -12px);
+}
+.pen { position: sticky; }
+.pen::before, .pen::after {
+  content: "";
+  position: absolute;
+  background: var(--accent);
+}
+.pen::before {
+  bottom: 0;
+  left: -.5px;
+  width: 1px;
+  height: var(--story-height);
+  opacity: .64;
+}
+.pen::after {
+  inset: -3.5px auto auto -3.5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--accent);
+}
 @media (prefers-reduced-motion: no-preference) {
-  .tip { animation: arrive .55s ease-out 1.74s both, breathe 4s ease-in-out 2.29s infinite; }
+  .tip, .pen::after { animation: arrive .55s ease-out 1.74s both, breathe 4s ease-in-out 2.29s infinite; }
 }
 @keyframes arrive { from { opacity: 0; } 70% { opacity: 1; } to { opacity: .7; } }
 @keyframes breathe { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
