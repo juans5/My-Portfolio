@@ -1,14 +1,9 @@
-import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useLanguage } from "@/i18n/useText";
+import { useMotionScale } from "@/lib/useScrollDrift";
 import { measureStory, type Geometry } from "./geometry";
 import styles from "./Story.module.css";
-
-const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-function subscribeMotion(callback: () => void) {
-  preference.addEventListener("change", callback);
-  return () => preference.removeEventListener("change", callback);
-}
 
 function Ring({ x, y, passed, scroll, reduced }: { x: number; y: number; passed: number; scroll: MotionValue<number>; reduced: boolean }) {
   const opacity = useTransform(scroll, [passed - 14, passed], [.2, 1]);
@@ -21,10 +16,16 @@ function Drawing({ shape, folded, reduced, scrollY }: {
   const { nodes, stops, end } = shape;
   const last = folded ? shape.join : stops.length - 1;
   const position = useTransform(() => {
+    if (reduced) return stops[last];
     const scroll = scrollY.get();
-    if (reduced || scroll >= stops[last].scroll) return stops[last];
-    const next = stops.findIndex(p => p.scroll > scroll);
-    if (next <= 0) return stops[0];
+    if (scroll >= stops[last].scroll) return stops[last];
+    if (scroll <= stops[0].scroll) return stops[0];
+    let low = 0, next = last;
+    while (next - low > 1) {
+      const mid = Math.floor((low + next) / 2);
+      if (stops[mid].scroll <= scroll) low = mid;
+      else next = mid;
+    }
     const a = stops[next - 1], b = stops[next];
     const f = (scroll - a.scroll) / (b.scroll - a.scroll);
     return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, distance: a.distance + (b.distance - a.distance) * f };
@@ -46,14 +47,19 @@ export function StoryThread() {
   const [folded, setFolded] = useState(false);
   const { language } = useLanguage();
   const { scrollY } = useScroll();
-  const reduced = useSyncExternalStore(subscribeMotion, () => preference.matches);
+  const reduced = useMotionScale() === 0;
 
   useLayoutEffect(() => {
     const main = layer.current!.parentElement!;
     const stage = main.querySelector<HTMLElement>("[data-stage]")!;
     const grid = main.querySelector<HTMLElement>("[data-story-grid]")!;
     let threshold = Infinity;
-    const highlight = () => grid.toggleAttribute("data-story-lit", reduced || scrollY.get() >= threshold);
+    let lit: boolean | undefined;
+    const highlight = () => {
+      const active = reduced || scrollY.get() >= threshold;
+      if (active !== lit) grid.toggleAttribute("data-story-lit", active);
+      lit = active;
+    };
     const measure = () => {
       const next = measureStory(main);
       threshold = next.cardScroll;
@@ -62,16 +68,16 @@ export function StoryThread() {
       setShape(next);
     };
     const resize = new ResizeObserver(measure);
-    for (const element of [main, grid, ...main.querySelectorAll("header, section, [data-story-letter], [data-story-chapter]")]) resize.observe(element);
+    for (const element of [main, grid, ...grid.children, ...main.querySelectorAll("header, section, [data-story-letter], [data-story-chapter]")]) resize.observe(element);
     const mutation = new MutationObserver(measure);
     mutation.observe(stage, { attributes: true, attributeFilter: ["data-stage"] });
-    const unsubscribe = scrollY.on("change", highlight);
+    const unsubscribe = reduced ? undefined : scrollY.on("change", highlight);
     window.addEventListener("resize", measure);
     measure();
     return () => {
       resize.disconnect();
       mutation.disconnect();
-      unsubscribe();
+      unsubscribe?.();
       window.removeEventListener("resize", measure);
     };
   }, [language, reduced, scrollY]);

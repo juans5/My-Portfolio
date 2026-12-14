@@ -24,6 +24,7 @@
 
 /* Bento grid: one column on phones, two on tablets, four on desktop. */
 .bento {
+  position: relative;
   display: grid;
   gap: 14px;
 }
@@ -41,6 +42,7 @@
 
 /* Each card: a gold spotlight and border glow under the pointer, and a tilt that settles slowly. */
 .cell {
+  height: 100%;
   position: relative;
   overflow: hidden;
   min-height: 190px;
@@ -275,4 +277,4 @@
   color: var(--muted);
   font-weight: 400;
 }
-[data-story-lit] > :first-child { outline: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+[data-story-lit] > :first-child .cell { outline: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
