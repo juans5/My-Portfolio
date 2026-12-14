@@ -13,6 +13,9 @@
   line-height: 1;
 }
 
+/* The sweep disappears behind the lettering. */
+.heading span { background: var(--bg); }
+
 /* The deck: each card pins a step lower than the previous one and covers it. */
 .deck {
   --card-step: 12px;
@@ -39,9 +42,14 @@
   isolation: isolate;
   position: relative;
   height: var(--card-height);
+  transform-origin: top center;
+}
+
+.surface {
+  position: relative;
+  height: 100%;
   overflow: clip;
   border-radius: var(--card-radius);
-  transform-origin: top center;
 }
 
 .card:not(:last-child) { margin-bottom: var(--space-3); }
@@ -169,6 +177,7 @@
 /* Long translations need a taller card on very narrow phones. */
 @media (width < 375px) {
   .deck { --card-height: 690px; }
+  .development h3 { font-size: min(2.25rem, 9vw); }
 }
 
 /* Landscape card: text and picture side by side. */
@@ -236,6 +245,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card { transform: none !important; }
+  .card { top: auto !important; transform: none !important; }
   .shade { display: none; }
 }
