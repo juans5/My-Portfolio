@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { useEffect, useState, type PointerEvent, type ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useScrollDrift } from "@/lib/useScrollDrift";
 import { useText } from "@/i18n/useText";
 import { SECTIONS } from "@/lib/site";
 import styles from "./About.module.css";
@@ -36,21 +37,22 @@ function settle(event: PointerEvent<HTMLElement>) {
 }
 
 function Card({ className = "", index, label, children }: { className?: string; index: number; label?: string; children: ReactNode }) {
-  const reduced = useReducedMotion();
+  const side = index % 2 ? 1 : -1;
+  const drift = useScrollDrift<HTMLDivElement>({
+    x: 60 * side, y: 40, rotate: 1.5 * side, delay: (index % 3) * 0.04, settle: "start",
+  });
   return (
-    <motion.article
-      className={`${styles.cell} ${className}`}
-      aria-label={label}
-      onPointerMove={track}
-      onPointerLeave={settle}
-      initial={reduced ? false : { opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: reduced ? 0 : 0.7, delay: reduced ? 0 : (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.article>
+    <motion.div {...drift} className={className}>
+      <article className={styles.cell} aria-label={label} onPointerMove={track} onPointerLeave={settle}>
+        {children}
+      </article>
+    </motion.div>
   );
+}
+
+function Step({ index, text }: { index: number; text: string }) {
+  const drift = useScrollDrift<HTMLLIElement>({ x: 72, delay: index * 0.09 });
+  return <motion.li {...drift}>{text}</motion.li>;
 }
 
 export function AboutMe({ chapter }: { chapter: ReactElement }) {
@@ -106,7 +108,7 @@ export function AboutMe({ chapter }: { chapter: ReactElement }) {
           <Card index={5} className={styles.wide}>
             <small>{t.howLabel}</small>
             <ol className={styles.steps}>
-              {t.steps.map((step) => <li key={step}>{step}</li>)}
+              {t.steps.map((step, index) => <Step key={step} index={index} text={step} />)}
             </ol>
           </Card>
         </div>
