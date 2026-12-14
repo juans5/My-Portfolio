@@ -58,9 +58,8 @@ function route(origin: Point, start: number) {
   return { stops, line, curve, cross, arrive, last, get path() { return path; } };
 }
 
-export function measureStory(main: HTMLElement) {
+export function measureStory(main: HTMLElement, viewport = document.documentElement.clientHeight) {
   const bounds = main.getBoundingClientRect();
-  const viewport = document.documentElement.clientHeight;
   const phone = matchMedia("(width < 720px)").matches;
   const local = (element: Element) => {
     const r = element.getBoundingClientRect();
@@ -116,9 +115,12 @@ export function measureStory(main: HTMLElement) {
     curve(node + reach, build + 55, east, build + 45, east, deck.y + 40);
     arrive(at(deck.y + 40));
   }
+  // On this straight run each pixel of scroll moves the pen one pixel down
+  // the document. A sticky pen can follow it without a JS update per frame.
+  const railStart = draw.last();
   const turn = deck.y + deck.height;
   line(east, turn);
-  arrive(at(turn));
+  const railEnd = arrive(at(turn));
   const sweep = (about - turn) * .55;
   curve(east, turn + sweep, west, about - sweep, west, about);
   nodes.push(arrive(at(about)));
@@ -170,7 +172,7 @@ export function measureStory(main: HTMLElement) {
   line(left - 1, top + 20);
   curve(left - 1, top + 20 - k, left + 20 - k, top - 1, left + 20, top - 1);
   arrive(end);
-  return { stops, end: draw.last().distance, join, nodes, cardScroll, path: draw.path };
+  return { stops, end: draw.last().distance, join, nodes, cardScroll, path: draw.path, railStart, railEnd };
 }
 
 export type Geometry = ReturnType<typeof measureStory>;

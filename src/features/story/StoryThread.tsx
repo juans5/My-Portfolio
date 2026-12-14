@@ -5,19 +5,28 @@ import { useMotionScale } from "@/lib/useScrollDrift";
 import { measureStory, type Geometry } from "./geometry";
 import styles from "./Story.module.css";
 
+const tipRadius = 3.5;
+
 function Ring({ x, y, passed, scroll, reduced }: { x: number; y: number; passed: number; scroll: MotionValue<number>; reduced: boolean }) {
   const opacity = useTransform(scroll, [passed - 14, passed], [.2, 1]);
   return <motion.circle cx={x} cy={y} r="4" className={styles.ring} style={{ opacity: reduced ? 1 : opacity }} />;
 }
 
-function Drawing({ shape, folded, reduced, scrollY }: {
-  shape: Geometry; folded: boolean; reduced: boolean; scrollY: MotionValue<number>;
+function Drawing({ shape, folded, reduced, nativeRail, scrollY }: {
+  shape: Geometry; folded: boolean; reduced: boolean; nativeRail: boolean; scrollY: MotionValue<number>;
 }) {
-  const { nodes, stops, end } = shape;
+  const { nodes, stops, end, railStart, railEnd } = shape;
   const last = folded ? shape.join : stops.length - 1;
+  const pin = railStart.y - railStart.scroll;
+  // Hand off when the whole tip clears the rail in the viewport. Distance
+  // along the curve changes faster than the vertical scroll near a bend.
+  const onRail = useTransform(scrollY, scroll => nativeRail &&
+    scroll >= railStart.scroll - tipRadius && scroll <= railEnd.scroll + tipRadius);
   const position = useTransform(() => {
     if (reduced) return stops[last];
     const scroll = scrollY.get();
+    // Keep the long SVG stroke still while the sticky line extends it.
+    if (onRail.get()) return railStart;
     if (scroll >= stops[last].scroll) return stops[last];
     if (scroll <= stops[0].scroll) return stops[0];
     let low = 0, next = last;
@@ -33,24 +42,37 @@ function Drawing({ shape, folded, reduced, scrollY }: {
   const length = useTransform(position, p => p.distance / end);
   const x = useTransform(position, p => p.x);
   const y = useTransform(position, p => p.y);
+  const railVisibility = useTransform(onRail, active => active ? "visible" : "hidden");
+  const tipVisibility = useTransform(onRail, active => active ? "hidden" : "visible");
   return <>
-    <motion.path className={styles.line} d={shape.path} style={{ pathLength: length }} />
-    {nodes.map((p, i) => <Ring key={i} x={p.x} y={p.y} passed={p.scroll} scroll={scrollY} reduced={reduced} />)}
-    {reduced && <circle className={styles.tip} cx={nodes[0].x} cy={nodes[0].y} r="3.5" />}
-    <motion.g style={{ x, y }}><circle className={styles.tip} r="3.5" /></motion.g>
+    <svg className={styles.layer} aria-hidden="true" focusable="false">
+      <motion.path className={styles.line} d={shape.path} style={{ pathLength: length }} />
+      {nodes.map((p, i) => <Ring key={i} x={p.x} y={p.y} passed={p.scroll} scroll={scrollY} reduced={reduced} />)}
+      {reduced && <circle className={styles.tip} cx={nodes[0].x} cy={nodes[0].y} r={tipRadius} />}
+      <motion.g style={{ x, y, visibility: tipVisibility }}><circle className={styles.tip} r={tipRadius} /></motion.g>
+    </svg>
+    {nativeRail && (
+      <motion.div data-story-rail aria-hidden="true" className={styles.rail} style={{
+        left: railStart.x, top: railStart.y, height: railEnd.y - railStart.y, visibility: railVisibility,
+      }}>
+        <div className={styles.pen} style={{ top: pin }} />
+      </motion.div>
+    )}
   </>;
 }
 
 export function StoryThread() {
-  const layer = useRef<SVGSVGElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
   const [shape, setShape] = useState<Geometry>();
   const [folded, setFolded] = useState(false);
   const { language } = useLanguage();
   const { scrollY } = useScroll();
   const reduced = useMotionScale() === 0;
+  const nativeRail = useMotionScale(false) === 0 && !reduced;
 
   useLayoutEffect(() => {
-    const main = layer.current!.parentElement!;
+    const probe = viewport.current!;
+    const main = probe.parentElement!;
     const stage = main.querySelector<HTMLElement>("[data-stage]")!;
     const grid = main.querySelector<HTMLElement>("[data-story-grid]")!;
     let threshold = Infinity;
@@ -60,8 +82,17 @@ export function StoryThread() {
       if (active !== lit) grid.toggleAttribute("data-story-lit", active);
       lit = active;
     };
+    // Browser controls can change the reported height during a swipe. Keep
+    // the hero, deck and pen on the same small viewport until the width changes.
+    let width = 0;
+    let height: number | undefined;
     const measure = () => {
-      const next = measureStory(main);
+      if (nativeRail && width !== main.clientWidth) {
+        width = main.clientWidth;
+        height = probe.getBoundingClientRect().height;
+        main.style.setProperty("--story-height", `${height}px`);
+      }
+      const next = measureStory(main, height);
       threshold = next.cardScroll;
       highlight();
       setFolded(["folding", "flying", "sent"].includes(stage.dataset.stage!));
@@ -79,10 +110,12 @@ export function StoryThread() {
       mutation.disconnect();
       unsubscribe?.();
       window.removeEventListener("resize", measure);
+      main.style.removeProperty("--story-height");
     };
-  }, [language, reduced, scrollY]);
+  }, [language, reduced, nativeRail, scrollY]);
 
-  return <svg ref={layer} className={styles.layer} aria-hidden="true" focusable="false">
-    {shape && <Drawing shape={shape} folded={folded} reduced={reduced} scrollY={scrollY} />}
-  </svg>;
+  return <>
+    <div ref={viewport} className={styles.viewport} aria-hidden="true" />
+    {shape && <Drawing shape={shape} folded={folded} reduced={reduced} nativeRail={nativeRail} scrollY={scrollY} />}
+  </>;
 }
