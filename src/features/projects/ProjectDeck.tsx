@@ -1,6 +1,34 @@
-import { Fragment, useRef, type FocusEvent, type ReactElement } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef, type FocusEvent, type ReactElement, type Ref } from "react";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { useScrollDrift } from "@/lib/useScrollDrift";
 import styles from "./ProjectSection.module.css";
+
+function DeckCard({ index, marker, scale, shade, onFocus, children }: {
+  index: number;
+  marker: Ref<HTMLDivElement>;
+  scale: MotionValue<number> | number;
+  shade?: MotionValue<number>;
+  onFocus: (event: FocusEvent<HTMLDivElement>) => void;
+  children: ReactElement;
+}) {
+  // The zero-height anchor stays in flow as the card pins below it.
+  const { ref, style } = useScrollDrift<HTMLDivElement>({ x: 60, y: 40, rotate: 2 });
+  const pin = `calc(var(--pile-top) + ${index} * var(--card-step))`;
+  return (
+    <>
+      <div ref={ref} className={styles.anchor} aria-hidden="true"
+        style={{ scrollMarginTop: `max(var(--nav-clearance), ${pin})` }}>
+        <div className={styles.coverRange} ref={marker} style={{ bottom: pin }} />
+      </div>
+      <motion.div className={styles.card} style={{ top: pin, scale }} onFocusCapture={onFocus}>
+        <motion.div className={styles.surface} style={style}>
+          {children}
+          {shade && <motion.div aria-hidden="true" className={styles.shade} style={{ opacity: shade }} />}
+        </motion.div>
+      </motion.div>
+    </>
+  );
+}
 
 export function ProjectDeck({ children }: { children: ReactElement[] }) {
   // Each range starts when its card touches the previous card and ends when it pins.
@@ -20,29 +48,24 @@ export function ProjectDeck({ children }: { children: ReactElement[] }) {
     const marker = markers[index].current;
     if (!marker || !event.target.matches("a:focus-visible")) return;
     if (getComputedStyle(event.currentTarget).position !== "sticky") return;
+    // A tall card pins with its image partly above the viewport. Show the
+    // image below the nav first, then pin for the link at the bottom.
+    if (event.target.matches(`.${styles.frame}`)) {
+      marker.parentElement!.scrollIntoView({ block: "start", behavior: "instant" });
+      return;
+    }
     window.scrollBy({ top: marker.getBoundingClientRect().bottom, behavior: "instant" });
   }
 
   return (
-    <div className={styles.deck}>
-      {children.map((content, index) => {
-        const pin = `calc(var(--pile-top) + ${index} * var(--card-step))`;
-        return (
-          <Fragment key={content.key}>
-            <div className={styles.anchor} aria-hidden="true">
-              <div className={styles.coverRange} ref={markers[index]} style={{ bottom: pin }} />
-            </div>
-            <motion.div
-              className={styles.card}
-              style={{ top: pin, scale: [firstScale, secondScale, 1][index] }}
-              onFocusCapture={event => uncover(event, index)}
-            >
-              {content}
-              {index < 2 && <motion.div aria-hidden="true" className={styles.shade} style={{ opacity: [firstShade, secondShade][index] }} />}
-            </motion.div>
-          </Fragment>
-        );
-      })}
+    <div data-story-deck className={styles.deck}>
+      {children.map((content, index) => (
+        <DeckCard key={content.key} index={index} marker={markers[index]}
+          scale={[firstScale, secondScale, 1][index]} shade={[firstShade, secondShade][index]}
+          onFocus={event => uncover(event, index)}>
+          {content}
+        </DeckCard>
+      ))}
     </div>
   );
 }

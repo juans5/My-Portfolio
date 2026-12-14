@@ -1,4 +1,6 @@
 import type { ReactElement } from "react";
+import { motion } from "framer-motion";
+import { useScrollDrift } from "@/lib/useScrollDrift";
 import { useText } from "@/i18n/useText";
 import { SECTIONS } from "@/lib/site";
 import { ProjectDeck } from "./ProjectDeck";
@@ -7,6 +9,7 @@ import styles from "./ProjectSection.module.css";
 
 export function ProjectSection({ chapter }: { chapter: ReactElement }) {
   const { nav, projects } = useText();
+  const heading = useScrollDrift<HTMLDivElement>({ x: -80 });
   const cards = featuredProjects.map(({ id, image, href }) => {
     const project = projects[id];
     return (
@@ -43,8 +46,10 @@ export function ProjectSection({ chapter }: { chapter: ReactElement }) {
 
   return (
     <section id={SECTIONS.projects} className={styles.projects} aria-labelledby="projects-heading">
-      {chapter}
-      <h2 id="projects-heading" className={styles.heading}>{nav.projects}</h2>
+      <motion.div {...heading}>
+        {chapter}
+        <h2 id="projects-heading" className={styles.heading}><span>{nav.projects}</span></h2>
+      </motion.div>
       <ProjectDeck>{cards}</ProjectDeck>
     </section>
   );
