@@ -2,8 +2,8 @@
   display: grid;
   align-content: end;
   gap: var(--space-6);
-  min-height: 100svh;
-  padding: calc(var(--nav-clearance) + var(--space-6)) clamp(1.25rem, 5vw, 5rem) clamp(2rem, 7svh, 5rem);
+  min-height: var(--story-height);
+  padding: calc(var(--nav-clearance) + var(--space-6)) clamp(1.25rem, 5vw, 5rem) clamp(2rem, var(--story-height) * .07, 5rem);
   position: relative;
 }
 
@@ -114,15 +114,15 @@
 @media (width < 900px) {
   .hero {
     overflow: hidden;
-    min-height: 74svh;
+    min-height: calc(var(--story-height) * .74);
   }
   .role { font-size: min(var(--type-body), 4.6vw); }
-  .copy h1 { font-size: min(16.5vw, 24svh); }
+  .copy h1 { font-size: min(16.5vw, var(--story-height) * .24); }
 
 }
 
 @media (min-width: 900px) and (min-height: 780px) {
-  .hero { grid-template-rows: minmax(150px, 1fr) auto; height: 100svh; }
+  .hero { grid-template-rows: minmax(150px, 1fr) auto; height: var(--story-height); }
   .drawing { display: block; container-type: size; }
   .diagram { width: min(48vw, 680px, 244cqh); }
   /* The drawing is scaled up here. non-scaling-stroke would break the dash animation. */
