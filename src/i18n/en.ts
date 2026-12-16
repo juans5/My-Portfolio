@@ -19,6 +19,13 @@ export const en = {
     primary: "Let's talk",
     secondary: "View CV"
   },
+  notFound: {
+    label: "Error 404",
+    title: "You've lost the thread.",
+    line: "This page doesn't exist, or it has moved. The rest of the story is still here.",
+    home: "Back to the start",
+    projects: "See my projects"
+  },
   diagram: {
     problem: "Problem",
     architecture: "Architecture",
