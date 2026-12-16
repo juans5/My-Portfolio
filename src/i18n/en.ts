@@ -26,13 +26,7 @@ export const en = {
     home: "Back to the start",
     projects: "See my projects"
   },
-  diagram: {
-    problem: "Problem",
-    architecture: "Architecture",
-    ai: "AI",
-    web: "Web",
-    solution: "Solution"
-  },
+  line: ["A real problem", "A web product", "An AI system"],
   projects: {
     inDevelopment: "In development",
     onmo: {

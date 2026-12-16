@@ -77,7 +77,7 @@ Rules:
 
 - [x] **14. Hero entrance:** headline lines rise from a mask, once, under 1 second.
 - [x] **15. Projects on scroll:** stacked card deck at all sizes (PR #3), with a reading hold per card (PR #5).
-- [ ] **16. Hero video (optional, Higgsfield):** one silent 6–8s abstract loop, under 2 MB, poster image first, off on mobile and reduced motion.
+- [x] **16. Hero animation** (instead of a video): one gold line turns from a tangle into a web page and an AI network (`LineStory.tsx`). Beside the name on desktop, below the buttons on phones.
 - [ ] **17. Project previews:** 5–8s real screen recordings that play in view. Not AI video: recruiters need to see the real product.
 
 ### Phase 4: Contact
