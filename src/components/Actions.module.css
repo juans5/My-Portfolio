@@ -1,0 +1,51 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding-inline: var(--space-6);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--text);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--motion-interaction) ease, color var(--motion-sweep), border-color var(--motion-sweep);
+}
+
+.actions .primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* The fill sweeps in from the left and leaves through the right. */
+.actions a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--text);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--motion-sweep);
+}
+
+.actions a:focus-visible { border-color: var(--text); color: var(--bg); }
+.actions a:focus-visible::before { transform: scaleX(1); transform-origin: left; }
+
+@media (hover: hover) {
+  .actions a:hover { border-color: var(--text); color: var(--bg); }
+  .actions a:hover::before { transform: scaleX(1); transform-origin: left; }
+}
+
+.actions a:active { transform: scale(0.97); }

@@ -21,6 +21,13 @@ export const es = {
     primary: "Hablemos",
     secondary: "Ver CV"
   },
+  notFound: {
+    label: "Error 404",
+    title: "Perdiste el hilo.",
+    line: "Esta página no existe o cambió de lugar. El resto de la historia sigue aquí.",
+    home: "Volver al inicio",
+    projects: "Ver mis proyectos"
+  },
   diagram: {
     problem: "Problema",
     architecture: "Arquitectura",

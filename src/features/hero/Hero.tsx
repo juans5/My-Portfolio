@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useMotionScale } from "@/lib/useScrollDrift";
 import { HeroTraces, ScrollCue } from "./HeroTraces";
 import { SystemDiagram } from "./SystemDiagram";
+import buttons from "@/components/Actions.module.css";
 import styles from "./Hero.module.css";
 import { useLanguage, useText } from "@/i18n/useText";
 import { EXTERNAL_LINKS, SECTIONS } from "@/lib/site";
@@ -32,8 +33,8 @@ export function HeroSection({ chapter }: { chapter: ReactElement }) {
         </motion.h1>
         <motion.div style={{ x, y }}>
           <p className={styles.summary}>{t.hero.line}</p>
-          <div className={styles.actions}>
-            <a className={styles.primary} href={`#${SECTIONS.contact}`}>{t.hero.primary}</a>
+          <div className={`${buttons.actions} ${styles.actions}`}>
+            <a className={buttons.primary} href={`#${SECTIONS.contact}`}>{t.hero.primary}</a>
             <a href={EXTERNAL_LINKS.cv.href(language)} target="_blank" rel="noopener noreferrer">{t.hero.secondary}</a>
           </div>
         </motion.div>
