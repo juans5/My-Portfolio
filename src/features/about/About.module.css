@@ -4,6 +4,10 @@
   --line: #262A31;
 }
 
+@media (pointer: coarse) and (width < 1000px) {
+  .section { overflow-x: clip; }
+}
+
 .inner {
   max-width: 1100px;
   margin-inline: auto;

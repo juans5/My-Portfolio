@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import type { CSSProperties, ReactElement } from "react";
 import { motion } from "framer-motion";
 import { useScrollDrift } from "@/lib/useScrollDrift";
 import { useText } from "@/i18n/useText";
@@ -14,7 +14,8 @@ export function ProjectSection({ chapter }: { chapter: ReactElement }) {
     const project = projects[id];
     return (
       <article key={id} className={`${styles.project} ${styles[id]}`}>
-        <a className={styles.frame} href={href} target="_blank" rel="noopener noreferrer">
+        <a className={styles.frame} href={href} target="_blank" rel="noopener noreferrer"
+          aria-label={project.alt} style={{ "--project-image": `url("${image.src}")` } as CSSProperties}>
           <img {...image} loading="lazy" alt={project.alt} />
         </a>
         <div className={styles.details}>
