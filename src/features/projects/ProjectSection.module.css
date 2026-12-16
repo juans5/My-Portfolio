@@ -238,6 +238,44 @@
   .onmo img { object-position: 55% center; }
 }
 
+/* Keep the sticky card free of clipping and composited masks on touch.
+   Paint the corners and image fade directly on their respective backgrounds. */
+@media (pointer: coarse) and (width < 1000px) {
+  .card { isolation: auto; }
+  .surface, .frame { overflow: visible; }
+  .surface > * { border-radius: inherit; }
+  .shade, .frame img { display: none; }
+  .frame { border-radius: var(--card-radius) var(--card-radius) 0 0; }
+  .onmo .frame {
+    background:
+      linear-gradient(transparent 45%, color-mix(in srgb, var(--project-navy) 30%, transparent) 62%,
+        color-mix(in srgb, var(--project-navy) 78%, transparent) 80%, var(--project-navy) 94%),
+      var(--project-image) 80% center / cover no-repeat;
+  }
+  .setrace { background: var(--project-brown); }
+  .setrace .frame {
+    background:
+      linear-gradient(transparent 30%, var(--project-brown) 77%),
+      var(--project-image) center top / cover no-repeat,
+      radial-gradient(ellipse at 50% 20%, var(--project-warm-light), var(--project-brown));
+  }
+}
+
+@media (pointer: coarse) and (720px <= width < 1000px) {
+  .onmo .frame {
+    background:
+      linear-gradient(90deg, var(--project-navy), transparent 60%),
+      var(--project-image) 55% center / cover no-repeat;
+    border-radius: 0 var(--card-radius) var(--card-radius) 0;
+  }
+  .setrace .frame {
+    inset: 0;
+    width: 57%;
+    background: var(--project-image) left center / contain no-repeat;
+    border-radius: var(--card-radius);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .card { position: sticky; }
   .card:not(:last-child) { margin-bottom: var(--card-hold); }
