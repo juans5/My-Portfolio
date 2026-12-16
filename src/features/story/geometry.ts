@@ -73,7 +73,8 @@ export function measureStory(main: HTMLElement, viewport = document.documentElem
     const { y, height } = local(element);
     return y + height / 2;
   });
-  const deck = local(main.querySelector("[data-story-deck]")!);
+  const deckElement = main.querySelector<HTMLElement>("[data-story-deck]")!;
+  const deck = local(deckElement);
   const bento = main.querySelector<HTMLElement>("[data-story-grid]")!;
   const grid = local(bento);
   const [intro, time, experience, work, stack, steps] = Array.from(bento.children, element => {
@@ -92,6 +93,12 @@ export function measureStory(main: HTMLElement, viewport = document.documentElem
   const west = phone ? 10 : grid.x - 16;
   const east = phone ? bounds.width - 10 : deck.x + deck.width + 16;
   const at = (y: number) => y - .58 * viewport;
+  // The phone's pen starts near the chapter label and finishes at the
+  // bottom of the last card just as it unpins, including on short screens.
+  const mobile = matchMedia("(pointer: coarse) and (width < 1000px) and (prefers-reduced-motion: no-preference)").matches;
+  const lastCard = deckElement.lastElementChild as HTMLElement;
+  const startY = mobile ? Math.max(64, .12 * viewport) : .58 * viewport;
+  const finishY = mobile ? parseFloat(getComputedStyle(lastCard).top) + lastCard.offsetHeight : .58 * viewport;
   const draw = route(origin, Math.max(0, at(origin.y)));
   const { stops, line, curve, cross, arrive } = draw;
   const nodes = [stops[0]];
@@ -104,7 +111,7 @@ export function measureStory(main: HTMLElement, viewport = document.documentElem
   if (phone) {
     const mid = (build + heroEnd) / 2;
     curve(rail, mid + 12, east, mid - 12, east, build);
-    nodes.push(arrive(at(build)));
+    nodes.push(arrive(build - startY));
   } else {
     const label = document.createRange();
     label.selectNodeContents(labels[1]);
@@ -113,14 +120,12 @@ export function measureStory(main: HTMLElement, viewport = document.documentElem
     curve(rail, build - 78, node - reach, build - 55, node, build);
     nodes.push(arrive(at(build)));
     curve(node + reach, build + 55, east, build + 45, east, deck.y + 40);
-    arrive(at(deck.y + 40));
+    arrive(deck.y + 40 - startY);
   }
-  // On this straight run each pixel of scroll moves the pen one pixel down
-  // the document. A sticky pen can follow it without a JS update per frame.
   const railStart = draw.last();
   const turn = deck.y + deck.height;
   line(east, turn);
-  const railEnd = arrive(at(turn));
+  const railEnd = arrive(turn - finishY);
   const sweep = (about - turn) * .55;
   curve(east, turn + sweep, west, about - sweep, west, about);
   nodes.push(arrive(at(about)));
