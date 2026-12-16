@@ -33,57 +33,49 @@
 
 .mask { display: block; }
 
+/* Phones: the text first, then the line in the space that is left. */
 .drawing {
-  display: none;
   min-width: 0;
+  min-height: 15rem;
   pointer-events: none;
 }
 
-.diagram {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-left: auto;
-}
-
-.edges {
-  fill: none;
-  stroke: var(--muted);
-  stroke-width: 1;
-  opacity: 0.45;
-}
-
-.node {
-  fill: var(--muted);
-  font-size: var(--type-small);
-}
-
-.node:last-of-type { fill: var(--accent); }
 @media (width < 900px) {
   .hero {
-    overflow: hidden;
-    min-height: calc(var(--story-height) * .74);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-content: stretch;
+    padding-bottom: var(--space-10);
   }
   .role { font-size: min(var(--type-body), 4.6vw); }
   .copy h1 { font-size: min(16.5vw, var(--story-height) * .24); }
-
 }
 
-@media (min-width: 900px) and (min-height: 780px) {
-  .hero { grid-template-rows: minmax(150px, 1fr) auto; height: var(--story-height); }
-  .drawing { display: block; container-type: size; }
-  .diagram { width: min(48vw, 680px, 244cqh); }
-  /* The drawing is scaled up here. non-scaling-stroke would break the dash animation. */
-  .edges { stroke-width: 0.6; }
-}
-
-@media (min-width: 1360px) and (height < 780px) {
-  .hero {
-    grid-template-columns: max-content minmax(0, 1fr);
-    grid-template-areas: "copy drawing";
+/* Narrow desktops and tablets: below the first name, to the right of the second. */
+@media (width >= 900px) {
+  .copy { position: relative; z-index: 1; }
+  .drawing {
+    position: absolute;
+    right: clamp(1.25rem, 5vw, 5rem);
+    bottom: var(--space-12);
+    width: 40vw;
+    height: calc(12vw + 11rem);
   }
-  .copy { grid-area: copy; align-self: end; }
-  .drawing { display: block; grid-area: drawing; align-self: start; }
+}
+
+/* Wide desktops: to the right of the whole name. */
+@media (width >= 1280px) {
+  .drawing {
+    top: calc(var(--nav-clearance) + var(--space-4));
+    bottom: 18%;
+    left: calc(clamp(1.25rem, 5vw, 5rem) + 54rem);
+    width: auto;
+    height: auto;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    align-items: center;
+  }
+  /* Keep the caption close to the drawing. */
+  .drawing > div { height: auto; max-height: 100%; aspect-ratio: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -91,12 +83,6 @@
   .mask > span { display: block; animation: rise 460ms cubic-bezier(.2,.75,.25,1) backwards; }
   .mask:last-child > span { animation-delay: 80ms; }
   .role, .summary, .actions { animation: appear 240ms ease-out 540ms backwards; }
-  .edges path {
-    stroke-dasharray: 1;
-    animation: draw linear both;
-  }
-  .node { animation: appear 100ms ease-out both; }
-
 }
 
 @keyframes draw {

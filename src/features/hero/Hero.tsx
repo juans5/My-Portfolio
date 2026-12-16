@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useMotionScale } from "@/lib/useScrollDrift";
 import { HeroTraces, ScrollCue } from "./HeroTraces";
-import { SystemDiagram } from "./SystemDiagram";
+import { LineStory } from "./LineStory";
 import buttons from "@/components/Actions.module.css";
 import styles from "./Hero.module.css";
 import { useLanguage, useText } from "@/i18n/useText";
@@ -23,7 +23,6 @@ export function HeroSection({ chapter }: { chapter: ReactElement }) {
   const y = useTransform(pan, amount => -24 * amount);
   return (
     <header ref={ref} id={SECTIONS.home} className={styles.hero}>
-      <div className={styles.drawing}><SystemDiagram /></div>
       <div className={styles.copy}>
         <div className={styles.opening}>{chapter}<HeroTraces pan={pan} /></div>
         <p className={styles.role}>{t.hero.role}</p>
@@ -39,6 +38,7 @@ export function HeroSection({ chapter }: { chapter: ReactElement }) {
           </div>
         </motion.div>
       </div>
+      <div className={styles.drawing}><LineStory /></div>
       <ScrollCue />
     </header>
   );
