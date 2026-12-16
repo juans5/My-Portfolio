@@ -21,6 +21,13 @@ export const fr = {
     primary: "Discutons",
     secondary: "Voir le CV"
   },
+  notFound: {
+    label: "Erreur 404",
+    title: "Vous avez perdu le fil.",
+    line: "Cette page n'existe pas ou a changé d'adresse. Le reste de l'histoire est toujours là.",
+    home: "Revenir au début",
+    projects: "Voir mes projets"
+  },
   diagram: {
     problem: "Problème",
     architecture: "Architecture",

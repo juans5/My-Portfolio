@@ -14,6 +14,8 @@ export default defineConfig({
     minify: "terser",
     sourcemap: false,
     rollupOptions: {
+      // Vercel serves 404.html, with a 404 status, for any missing address.
+      input: ["index.html", "404.html"],
       output: {
         manualChunks: {
           "react-vendor": ["react", "react-dom"],
