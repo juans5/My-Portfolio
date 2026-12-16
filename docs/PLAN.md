@@ -112,7 +112,7 @@ Done and live: hero, projects deck, About bento grid, Contact letter, 4 language
 - [ ] **Case study page per project:** problem, architecture diagram, decisions, what AI did and what Juan decided, results.
 - [ ] **Live "currently building" card:** latest commit per project from the GitHub API, so the About card is never stale.
 - [ ] **Command palette (Ctrl+K):** jump to sections, copy email, open CV, switch language.
-- [ ] **Custom 404 page** in the same style, with the gold lines from the hero.
+- [x] **Custom 404 page:** the gold thread writes 404 and snaps (`404.html`, `src/features/not-found/`).
 - [ ] **Writing section:** short notes on Claude skills, MCP servers, agents and sub-agents. Good for search and for LinkedIn posts.
 - [ ] **Small easter egg:** a hidden terminal (type `help`) with a few commands about Juan.
 
