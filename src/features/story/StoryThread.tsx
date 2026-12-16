@@ -18,6 +18,10 @@ function Drawing({ shape, folded, reduced, nativeRail, scrollY }: {
   const { nodes, stops, end, railStart, railEnd } = shape;
   const last = folded ? shape.join : stops.length - 1;
   const pin = railStart.y - railStart.scroll;
+  // Native sticky handles page movement. Only the small pen and its tail
+  // translate, by the distance between the two on-screen endpoints.
+  const travel = railEnd.y - railEnd.scroll - pin;
+  const penY = useTransform(scrollY, [railStart.scroll, railEnd.scroll], [0, travel]);
   // Hand off when the whole tip clears the rail in the viewport. Distance
   // along the curve changes faster than the vertical scroll near a bend.
   const onRail = useTransform(scrollY, scroll => nativeRail &&
@@ -55,7 +59,9 @@ function Drawing({ shape, folded, reduced, nativeRail, scrollY }: {
       <motion.div data-story-rail aria-hidden="true" className={styles.rail} style={{
         left: railStart.x, top: railStart.y, height: railEnd.y - railStart.y, visibility: railVisibility,
       }}>
-        <div className={styles.pen} style={{ top: pin }} />
+        <div className={styles.pin} style={{ top: pin }}>
+          <motion.div data-story-pen className={styles.pen} style={{ y: penY }} />
+        </div>
       </motion.div>
     )}
   </>;
@@ -98,7 +104,13 @@ export function StoryThread() {
       setFolded(["folding", "flying", "sent"].includes(stage.dataset.stage!));
       setShape(next);
     };
-    const resize = new ResizeObserver(measure);
+    // A width change can update --story-height and resize the observed deck.
+    // Keep that write outside the ResizeObserver delivery cycle.
+    let frame = 0;
+    const resize = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
+    });
     for (const element of [main, grid, ...grid.children, ...main.querySelectorAll("header, section, [data-story-letter], [data-story-chapter]")]) resize.observe(element);
     const mutation = new MutationObserver(measure);
     mutation.observe(stage, { attributes: true, attributeFilter: ["data-stage"] });
@@ -107,6 +119,7 @@ export function StoryThread() {
     measure();
     return () => {
       resize.disconnect();
+      cancelAnimationFrame(frame);
       mutation.disconnect();
       unsubscribe?.();
       window.removeEventListener("resize", measure);
