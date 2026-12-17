@@ -12,7 +12,7 @@ function sample(strokes: Pair[][]): Point[] {
   const points: Point[] = [];
   strokes.forEach((stroke, k) => {
     const left = POINTS - points.length;
-    const count = k === strokes.length - 1 ? left : Math.max(3, Math.round(POINTS * lengths[k] / total));
+    const count = k === strokes.length - 1 ? left : Math.max(14, Math.round(POINTS * lengths[k] / total));
     let segment = 0, passed = 0;
     for (let i = 0; i < count; i++) {
       const target = lengths[k] * i / (count - 1);
@@ -89,7 +89,6 @@ function letter(x: number, y: number, scale: number): Pair[] {
 const setrace = sample([
   box(-.98, -.43, .86, .86, .2),
   letter(-.55, 0, .0021),
-  box(.1, -.92, .88, 1.84, .14),
   [[.22, -.74], [.48, -.74]],
   // The week, with today marked.
   ...[0, 1, 2, 4, 5, 6].map(day => arc(.24 + day * .1, -.53, .018, 0, Math.PI * 2, 10)),
@@ -106,6 +105,8 @@ const setrace = sample([
   [[.5, .5], [.5, .58], [.57, .54], [.5, .5]],
   ...[0, 1, 2, 3].map(tab => arc(.3 + tab * .16, .755, .02, 0, Math.PI * 2, 10)),
   box(.2, .69, .68, .13, .06),
+  // Long enough to give up the points that the small strokes borrow.
+  box(.1, -.92, .88, 1.84, .14),
 ]);
 
 export const SHAPES = [tangle, browser, setrace];
