@@ -22,7 +22,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 2.75rem;
   padding-inline: var(--pad);
   color: var(--text);
   font-size: var(--type-small);
@@ -57,7 +57,7 @@
 
 .nav select {
   color-scheme: dark;
-  min-height: 44px;
+  min-height: 2.75rem;
   padding-inline: var(--space-1);
   background: var(--surface);
   color: var(--text);
