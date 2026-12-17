@@ -62,22 +62,25 @@
   }
 }
 
-/* Wide desktops: to the right of the whole name. */
+/* Wide desktops: beside the name. Both share one grid row, so their centers
+   match whatever the height of the window. */
 @media (width >= 1280px) {
+  .hero { grid-template-columns: 54rem minmax(0, 1fr); column-gap: 0; }
   .drawing {
-    top: calc(var(--nav-clearance) + var(--space-4));
-    bottom: 18%;
-    left: calc(clamp(1.25rem, 5vw, 5rem) + 54rem);
+    position: static;
     width: auto;
     height: auto;
+    min-height: 0;
+    /* The text alone decides how tall the row is. */
+    contain: size;
     display: grid;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     align-items: center;
   }
-  /* Keep the caption close to the drawing. */
-  .drawing > div { height: auto; max-height: 100%; aspect-ratio: 1; }
+  /* Keep the caption close to the drawing, and line up with the name rather than
+     the middle of the whole text, which sits a little lower. */
+  .drawing > div { height: auto; max-height: 100%; aspect-ratio: 1; translate: 0 -2.125rem; }
 }
-
 @media (prefers-reduced-motion: no-preference) {
   .mask { overflow: clip; }
   .mask > span { display: block; animation: rise 460ms cubic-bezier(.2,.75,.25,1) backwards; }
