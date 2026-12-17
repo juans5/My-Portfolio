@@ -7,7 +7,7 @@
 }
 
 .inner {
-  max-width: 1100px;
+  max-width: 68.75rem;
   margin-inline: auto;
 }
 
@@ -28,13 +28,13 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  gap: 0.875rem;
 }
 
 .split :is(a, button, input, textarea) { scroll-margin-block: 5rem 0.75rem; }
 
 @media (min-width: 900px) {
-  .split { grid-template-columns: 1fr 1.25fr; gap: 24px; }
+  .split { grid-template-columns: 1fr 1.25fr; gap: 1.5rem; }
 }
 
 /* Quick actions: each tile has an icon badge that lights up gold on hover or keyboard focus. */
@@ -42,7 +42,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
-  gap: 14px;
+  gap: 0.875rem;
 }
 
 .quick > * {
@@ -53,10 +53,10 @@
   grid-template-columns: auto 1fr;
   grid-template-rows: auto 1fr;
   gap: var(--space-6) var(--space-3);
-  min-height: 150px;
+  min-height: 9.375rem;
   padding: var(--space-5);
   border: 0;
-  border-radius: 20px;
+  border-radius: 1.25rem;
   background: var(--surface);
   color: var(--text);
   text-align: left;
@@ -72,7 +72,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(240px circle at 44px 44px, rgb(232 178 58 / 0.16), transparent 60%);
+  background: radial-gradient(15rem circle at 2.75rem 2.75rem, rgb(232 178 58 / 0.16), transparent 60%);
   opacity: 0;
   transition: opacity 0.4s;
 }
@@ -99,9 +99,9 @@
   overflow: hidden;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.875rem;
   background: #1F242C;
   font-size: 1.35rem;
   transition: background-color 0.35s, color 0.35s, box-shadow 0.35s;
@@ -132,7 +132,7 @@
 .quick > :is(:hover, :focus-visible) .badge {
   background: rgb(232 178 58 / 0.14);
   color: var(--accent);
-  box-shadow: 0 0 0 1px rgb(232 178 58 / 0.45), 0 0 28px rgb(232 178 58 / 0.35);
+  box-shadow: 0 0 0 1px rgb(232 178 58 / 0.45), 0 0 1.75rem rgb(232 178 58 / 0.35);
 }
 
 .quick > :is(:hover, :focus-visible) .badge svg { scale: 1.15; rotate: -8deg; }
@@ -162,15 +162,15 @@
 /* The letter, the envelope it folds into, and the thank-you note. */
 .stage {
   position: relative;
-  min-height: 540px;
-  perspective: 1400px;
+  min-height: 33.75rem;
+  perspective: 87.5rem;
 }
 
 .paper {
   position: relative;
   padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-radius: 20px;
-  background: #F4F1EA repeating-linear-gradient(transparent 0 35px, rgb(0 0 0 / 0.06) 35px 36px);
+  border-radius: 1.25rem;
+  background: #F4F1EA repeating-linear-gradient(transparent 0 2.1875rem, rgb(0 0 0 / 0.06) 2.1875rem 2.25rem);
   color: var(--ink);
   transform-origin: 50% 100%;
   transition: transform 0.9s var(--ease), opacity 0.6s;
@@ -220,7 +220,7 @@
 .sign button {
   padding: 0.9rem 1.6rem;
   border: 0;
-  border-radius: 99px;
+  border-radius: 6.1875rem;
   background: var(--ink);
   color: #F4F1EA;
   font-weight: 600;
@@ -235,8 +235,8 @@
 .stamp {
   display: grid;
   place-items: center;
-  width: 62px;
-  height: 72px;
+  width: 3.875rem;
+  height: 4.5rem;
   border: 2px dashed var(--gold-ink);
   border-radius: 6px;
   color: var(--gold-ink);
@@ -248,7 +248,7 @@
 .envelope {
   position: absolute;
   inset: 0;
-  width: min(420px, 90%);
+  width: min(26.25rem, 90%);
   height: max-content;
   aspect-ratio: 1.6;
   margin: auto;
@@ -259,9 +259,9 @@
 .envelope div {
   position: absolute;
   inset: 0;
-  border-radius: 14px;
+  border-radius: 0.875rem;
   background: #E3D9C4;
-  box-shadow: 0 30px 60px rgb(0 0 0 / 0.4);
+  box-shadow: 0 1.875rem 3.75rem rgb(0 0 0 / 0.4);
 }
 
 .envelope div + div {
@@ -289,7 +289,7 @@
 .done p { margin-top: var(--space-2); color: var(--muted); }
 .done > div { animation: appear 0.6s var(--ease); }
 
-@keyframes appear { from { opacity: 0; translate: 0 12px; } }
+@keyframes appear { from { opacity: 0; translate: 0 0.75rem; } }
 
 .stage:is([data-stage="folding"], [data-stage="flying"], [data-stage="sent"]) .paper {
   transform: rotateX(70deg) scale(0.6);
