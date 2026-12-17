@@ -77,7 +77,7 @@ Rules:
 
 - [x] **14. Hero entrance:** headline lines rise from a mask, once, under 1 second.
 - [x] **15. Projects on scroll:** stacked card deck at all sizes (PR #3), with a reading hold per card (PR #5).
-- [x] **16. Hero animation** (instead of a video): one gold line turns from a tangle into a web page and an AI network (`LineStory.tsx`). Beside the name on desktop, below the buttons on phones.
+- [x] **16. Hero animation** (instead of a video): one gold line turns from a tangle into a web page and Setrace (`LineStory.tsx`). Beside the name on desktop, below the buttons on phones.
 - [ ] **17. Project previews:** 5–8s real screen recordings that play in view. Not AI video: recruiters need to see the real product.
 
 ### Phase 4: Contact

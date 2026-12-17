@@ -9,7 +9,7 @@ const ENTRANCE = 1.6;
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const ease = (t: number) => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
 
-/* One gold line: a tangled problem, then a web product, then an AI system. */
+/* One gold line: a tangled problem, then a web product, then Setrace. */
 export function LineStory() {
   const { line } = useText();
   const root = useRef<HTMLDivElement>(null);
