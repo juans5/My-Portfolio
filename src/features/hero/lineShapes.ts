@@ -12,7 +12,7 @@ function sample(strokes: Pair[][]): Point[] {
   const points: Point[] = [];
   strokes.forEach((stroke, k) => {
     const left = POINTS - points.length;
-    const count = k === strokes.length - 1 ? left : Math.max(3, Math.round(POINTS * lengths[k] / total));
+    const count = k === strokes.length - 1 ? left : Math.max(14, Math.round(POINTS * lengths[k] / total));
     let segment = 0, passed = 0;
     for (let i = 0; i < count; i++) {
       const target = lengths[k] * i / (count - 1);
@@ -64,21 +64,49 @@ const browser = sample([
   [[-.82, .56], [.84, .56]],
 ]);
 
-const layers: { r: number; nodes: Pair[] }[] = [
-  { r: .07, nodes: [[-.88, -.42], [-.88, 0], [-.88, .42]] },
-  { r: .07, nodes: [[-.3, -.6], [-.3, -.2], [-.3, .2], [-.3, .6]] },
-  { r: .07, nodes: [[.3, -.42], [.3, 0], [.3, .42]] },
-  { r: .12, nodes: [[.88, 0]] },
+// The S of the Setrace logo: its center line in icon pixels, then both edges of the letter.
+const spine: Pair[][] = [
+  [[331, 203], [326, 160], [296, 134], [250, 134]],
+  [[250, 134], [208, 134], [181, 157], [181, 192]],
+  [[181, 192], [181, 226], [205, 239], [258, 252]],
+  [[258, 252], [312, 265], [337, 283], [337, 318]],
+  [[337, 318], [337, 354], [308, 376], [262, 376]],
+  [[262, 376], [210, 376], [180, 347], [175, 301]],
 ];
-const network = sample(layers.flatMap(({ r, nodes }, i) => {
-  const next = layers[i + 1];
-  return nodes.flatMap(a => [arc(...a, r), ...(next?.nodes ?? []).map((b): Pair[] => {
-    const angle = Math.atan2(b[1] - a[1], b[0] - a[0]);
-    return [
-      [a[0] + r * Math.cos(angle), a[1] + r * Math.sin(angle)],
-      [b[0] - next.r * Math.cos(angle), b[1] - next.r * Math.sin(angle)],
-    ];
-  })]);
-}));
+function letter(x: number, y: number, scale: number): Pair[] {
+  const edge = (side: number) => spine.flatMap(([a, b, c, d]) => Array.from({ length: 13 }, (_, i): Pair => {
+    const t = i / 12, u = 1 - t;
+    const at = (k: 0 | 1) => u ** 3 * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t ** 3 * d[k];
+    const slope = (k: 0 | 1) => u * u * (b[k] - a[k]) + 2 * u * t * (c[k] - b[k]) + t * t * (d[k] - c[k]);
+    const half = 16.5 * side / Math.hypot(slope(0), slope(1));
+    return [x + (at(0) - slope(1) * half - 256) * scale, y + (at(1) + slope(0) * half - 255) * scale];
+  }));
+  const outline = [...edge(1), ...edge(-1).reverse()];
+  return [...outline, outline[0]];
+}
 
-export const SHAPES = [tangle, browser, network];
+// Setrace: the logo beside the app's Today screen.
+const setrace = sample([
+  box(-.98, -.43, .86, .86, .2),
+  letter(-.55, 0, .0021),
+  [[.22, -.74], [.48, -.74]],
+  // The week, with today marked.
+  ...[0, 1, 2, 4, 5, 6].map(day => arc(.24 + day * .1, -.53, .018, 0, Math.PI * 2, 10)),
+  box(.49, -.6, .1, .14, .03),
+  // Sessions this week: a ring with a dumbbell.
+  box(.2, -.36, .68, .32, .06),
+  arc(.37, -.2, .1),
+  [[.32, -.235], [.32, -.165]], [[.32, -.2], [.42, -.2]], [[.42, -.235], [.42, -.165]],
+  [[.54, -.24], [.68, -.24]], [[.54, -.15], [.8, -.15]],
+  // Strength going up.
+  [[.22, .3], [.36, .2], [.48, .24], [.62, .12], [.74, .15], [.86, .04]],
+  // Start workout.
+  box(.2, .46, .68, .16, .05),
+  [[.5, .5], [.5, .58], [.57, .54], [.5, .5]],
+  ...[0, 1, 2, 3].map(tab => arc(.3 + tab * .16, .755, .02, 0, Math.PI * 2, 10)),
+  box(.2, .69, .68, .13, .06),
+  // Long enough to give up the points that the small strokes borrow.
+  box(.1, -.92, .88, 1.84, .14),
+]);
+
+export const SHAPES = [tangle, browser, setrace];

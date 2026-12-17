@@ -28,7 +28,7 @@ export const es = {
     home: "Volver al inicio",
     projects: "Ver mis proyectos"
   },
-  line: ["Un problema real", "Un producto web", "Un sistema con IA"],
+  line: ["Un problema real", "Un producto web", "Setrace, mi registro de entrenamiento"],
   projects: {
     inDevelopment: "En desarrollo",
     onmo: {
