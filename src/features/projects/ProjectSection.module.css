@@ -3,7 +3,7 @@
 }
 
 .heading, .deck {
-  max-width: 1100px;
+  max-width: 68.75rem;
   margin-inline: auto;
 }
 
@@ -18,10 +18,10 @@
 
 /* The deck: each card pins a step lower than the previous one and covers it. */
 .deck {
-  --card-step: 12px;
-  --card-height: 600px;
+  --card-step: 0.75rem;
+  --card-height: 37.5rem;
   --card-padding: 1.25rem;
-  --card-radius: 24px;
+  --card-radius: 1.5rem;
   /* Scroll distance a pinned card stays fully readable before the next one rises. */
   --card-hold: calc(var(--story-height) * .45);
   --pile-edges: calc(2 * var(--card-step));
@@ -135,7 +135,7 @@
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  min-height: 44px;
+  min-height: 2.75rem;
   margin-top: var(--space-2);
   color: var(--accent);
   font-weight: 600;
@@ -176,18 +176,18 @@
 
 /* Long translations need a taller card on very narrow phones. */
 @media (width < 375px) {
-  .deck { --card-height: 690px; }
+  .deck { --card-height: 43.125rem; }
   .development h3 { font-size: min(2.25rem, 9vw); }
 }
 
 /* Landscape card: text and picture side by side. */
 @media (min-width: 720px) {
   .deck {
-    --card-step: 20px;
+    --card-step: 1.25rem;
     --card-hold: calc(var(--story-height) * .3);
-    --card-height: clamp(480px, var(--story-height) - var(--nav-clearance) - var(--pile-edges) - 2 * var(--space-5), 580px);
+    --card-height: clamp(30rem, var(--story-height) - var(--nav-clearance) - var(--pile-edges) - 2 * var(--space-5), 36.25rem);
     --card-padding: clamp(1.5rem, 3vw, 3rem);
-    --card-radius: 28px;
+    --card-radius: 1.75rem;
   }
 
   .details {

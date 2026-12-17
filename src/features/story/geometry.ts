@@ -60,6 +60,9 @@ function route(origin: Point, start: number) {
 
 export function measureStory(main: HTMLElement, viewport = document.documentElement.clientHeight) {
   const bounds = main.getBoundingClientRect();
+  // The root font size grows on large screens, and the cards grow with it.
+  const unit = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+  const corner = 20 * unit;
   const phone = matchMedia("(width < 720px)").matches;
   const local = (element: Element) => {
     const r = element.getBoundingClientRect();
@@ -90,8 +93,8 @@ export function measureStory(main: HTMLElement, viewport = document.documentElem
   const lower = top + form.offsetHeight;
   const { outline, end } = entranceRange(top, form.offsetHeight);
 
-  const west = phone ? 10 : grid.x - 16;
-  const east = phone ? bounds.width - 10 : deck.x + deck.width + 16;
+  const west = phone ? 10 : grid.x - 16 * unit;
+  const east = phone ? bounds.width - 10 : deck.x + deck.width + 16 * unit;
   const at = (y: number) => y - .58 * viewport;
   // The phone's pen starts near the chapter label and finishes at the
   // bottom of the last card just as it unpins, including on short screens.
@@ -130,14 +133,14 @@ export function measureStory(main: HTMLElement, viewport = document.documentElem
   curve(east, turn + sweep, west, about - sweep, west, about);
   nodes.push(arrive(at(about)));
 
-  const cardScroll = at(grid.y - 24);
-  line(west, grid.y - 48);
+  const cardScroll = at(grid.y - 24 * unit);
+  line(west, grid.y - 48 * unit);
   arrive(cardScroll);
   const firstGap = (time.y + time.h + work.y) / 2;
   const center = (time.x + time.w + experience.x) / 2;
   if (time.y === intro.y) {
     // Four columns: between the two small cards, then back around the wide cards.
-    cross(center, grid.y - 24, 22);
+    cross(center, grid.y - 24 * unit, 22);
     cross((intro.x + intro.w + work.x) / 2, firstGap);
     cross(west, (work.y + work.h + stack.y) / 2);
   } else if (time.y === experience.y) {
@@ -159,23 +162,23 @@ export function measureStory(main: HTMLElement, viewport = document.documentElem
   curve(far, middle + bend, west, contact - bend, west, contact);
   nodes.push(arrive(at(contact)));
 
-  // When stacked, the approach runs through the 14px gap above the paper.
-  const gap = stage.offsetTop ? 7 : 24;
+  // When stacked, the approach runs through the gap above the paper.
+  const gap = stage.offsetTop ? 7 * unit : 24 * unit;
   line(west, top - gap - 18);
   curve(west, top - gap, west + 10, top - gap, west + 18, top - gap);
-  curve(west + 32, top - gap, left + 6, top - 1, left + 20, top - 1);
+  curve(west + 32, top - gap, left + 6, top - 1, left + corner, top - 1);
   arrive(outline);
   const join = stops.length - 1;
-  // 21px quarter circles, one pixel outside the paper's rounded corners.
-  const k = 21 * .552285;
-  line(right - 20, top - 1);
-  curve(right - 20 + k, top - 1, right + 1, top + 20 - k, right + 1, top + 20);
-  line(right + 1, lower - 20);
-  curve(right + 1, lower - 20 + k, right - 20 + k, lower + 1, right - 20, lower + 1);
-  line(left + 20, lower + 1);
-  curve(left + 20 - k, lower + 1, left - 1, lower - 20 + k, left - 1, lower - 20);
-  line(left - 1, top + 20);
-  curve(left - 1, top + 20 - k, left + 20 - k, top - 1, left + 20, top - 1);
+  // Quarter circles, one pixel outside the paper's rounded corners.
+  const k = (corner + 1) * .552285;
+  line(right - corner, top - 1);
+  curve(right - corner + k, top - 1, right + 1, top + corner - k, right + 1, top + corner);
+  line(right + 1, lower - corner);
+  curve(right + 1, lower - corner + k, right - corner + k, lower + 1, right - corner, lower + 1);
+  line(left + corner, lower + 1);
+  curve(left + corner - k, lower + 1, left - 1, lower - corner + k, left - 1, lower - corner);
+  line(left - 1, top + corner);
+  curve(left - 1, top + corner - k, left + corner - k, top - 1, left + corner, top - 1);
   arrive(end);
   return { stops, end: draw.last().distance, join, nodes, cardScroll, path: draw.path, railStart, railEnd };
 }
