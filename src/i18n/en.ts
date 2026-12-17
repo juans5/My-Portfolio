@@ -26,7 +26,7 @@ export const en = {
     home: "Back to the start",
     projects: "See my projects"
   },
-  line: ["A real problem", "A web product", "An AI system"],
+  line: ["A real problem", "A web product", "Setrace, my training tracker"],
   projects: {
     inDevelopment: "In development",
     onmo: {
