@@ -2,6 +2,5 @@
   "alwaysUpdateLinks": true,
   "attachmentFolderPath": "assets",
   "newFileLocation": "folder",
-  "newFileFolderPath": "notes",
-  "userIgnoreFilters": ["cv/", "og/"]
+  "newFileFolderPath": "notes"
 }
