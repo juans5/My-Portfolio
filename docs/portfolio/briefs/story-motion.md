@@ -1,7 +1,7 @@
-﻿# Brief: "The gold thread" in motion (v2)
+# Brief: "The gold thread" in motion (v2)
 
 Written by Claude (architect). Built by ChatGPT (Codex, gpt-6.3-astra) on branch `story-motion`. Claude reviews before merge.
-Builds on v1 (`docs/briefs/story-thread.md`, already live). Read it and the current code in `src/features/story/` first.
+Builds on v1 (`docs/portfolio/briefs/story-thread.md`, already live). Read it and the current code in `src/features/story/` first.
 
 ## What the owner said
 
