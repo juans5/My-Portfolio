@@ -26,3 +26,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Obsidian: keep the vault settings, not each computer's open tabs or cache
+docs/.obsidian/workspace*.json
+docs/.obsidian/cache
+docs/.trash/
