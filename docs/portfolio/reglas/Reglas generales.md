@@ -20,3 +20,4 @@ Reglas que Juan dio para todas las sesiones arquitecto, a través de la sesión 
 
    Flujo: dirección (taste-skill o `/impeccable shape`) → construir (Codex) → pulir con emil → revisar con `impeccable detect`/`critique`/`audit` y `look.mjs` → probar con playwright-cli.
    **Si falta información para llegar al diseño que Juan quiere, preguntarle y cuestionarlo** (referencias, tono, público, qué no le gusta) antes de suponer.
+6. **Una sola pregunta al terminar: "¿Subo esto a main?"** Con el sí de Juan, el arquitecto hace todo él mismo: commit, push de la rama, PR, merge a `main`, actualizar `main` local y borrar la rama. Juan nunca hace push, PR ni merge a mano. Sin su sí, no se sube nada. (Reemplaza "el merge solo cuando Juan lo pide": ahora el arquitecto pregunta siempre, sin esperar a que Juan lo pida.)

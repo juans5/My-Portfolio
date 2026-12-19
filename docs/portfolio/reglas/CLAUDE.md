@@ -40,7 +40,7 @@ Detalle en [[Reglas generales]].
 
 ## Git y publicación
 
-- Rama nueva por cambio, PR, y **merge solo cuando Juan lo pide** ("únelo", "publícalo").
+- Al terminar cada tarea, preguntar una sola cosa: **"¿Subo esto a main?"**. Con el sí, Claude hace todo: commit, push, PR, merge y limpieza. Juan nunca lo hace a mano; sin su sí no se sube nada.
 - **Sin crédito a Claude**: nada de `Co-Authored-By: Claude` en commits ni "Generated with Claude Code" en PRs. Ver [[lecciones/Sin crédito de Claude|Sin crédito de Claude]].
 - Después del merge: borrar la rama (remota y local), esperar el despliegue de Vercel y comprobar que el sitio responde.
 
