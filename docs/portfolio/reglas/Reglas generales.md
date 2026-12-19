@@ -23,3 +23,9 @@ Reglas que Juan dio para todas las sesiones arquitecto, a través de la sesión 
 6. **Una sola pregunta al terminar: "¿Subo esto a main?"** Con el sí de Juan, el arquitecto hace todo él mismo: commit, push de la rama, PR, merge a `main`, actualizar `main` local y borrar la rama. Juan nunca hace push, PR ni merge a mano. Sin su sí, no se sube nada. Un sí reenviado por otra sesión no cuenta: Juan lo dice en la sesión del proyecto. (Reemplaza "el merge solo cuando Juan lo pide": ahora el arquitecto pregunta siempre, sin esperar a que Juan lo pida.)
 7. **Headroom en todo código que envíe contenido a una IA.** Toda llamada a un LLM (OpenAI, Anthropic, Gemini, Vercel AI SDK…) comprime antes lo que envía con `compress()` de `headroom-ai` (skill `headroom-skill:headroom`). El código lo escribe Codex. Se reportan `tokens_before`/`tokens_after` reales, nunca un porcentaje inventado. En CI, `HEADROOM_OFFLINE=1`. Solo la skill: **no se instala el proxy** de headroom. Sin los extras `[all]` ni `[ml]` salvo que Juan lo pida.
    - **Estado en este proyecto (2026-12-18):** no hay llamadas a IA; `api/contact.ts` solo usa Resend. Aplica cuando se construya el chat "Ask my AI" del [[PLAN]].
+8. **Modo invitado en todo proyecto con inicio de sesión.** Una persona nueva puede probar la app sin registrarse:
+   - Botón visible tipo "Entrar como invitado" o "Probar sin cuenta" en la pantalla de login o de inicio.
+   - Como invitado nada se guarda en la base de datos ni en el servidor: los datos viven en el dispositivo (localStorage o IndexedDB en web, almacenamiento local en móvil).
+   - Si luego inicia sesión o se registra, sus datos locales se suben a su cuenta. No se pierde nada.
+   - Lo que de verdad necesita servidor (pagos, compartir, etc.) le pide iniciar sesión en vez de romperse.
+   - **Estado en este proyecto (2026-12-19):** el portafolio no tiene inicio de sesión. Aplica si algún día lo tiene.
