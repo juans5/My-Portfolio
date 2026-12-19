@@ -8,6 +8,7 @@ Todo el contexto del portafolio de Juan Simón Téllez. Este baúl vive en `docs
 
 ## Reglas
 
+- [[Reglas generales]]: reglas de Juan para todos los proyectos (Codex escribe el código, ponytail, UI UX Pro Max).
 - [[Flujo de trabajo]]: quién hace qué (Juan, Claude, ChatGPT) y los pasos de cada cambio.
 - [[CLAUDE]]: reglas para Claude, el arquitecto.
 - [[AGENTS]]: reglas para ChatGPT, el constructor, y reglas de código.

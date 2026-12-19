@@ -6,6 +6,16 @@ tags: [reglas]
 
 Claude es el **arquitecto y estructurador** del proyecto. ChatGPT es el **constructor**. Ver [[Flujo de trabajo]].
 
+## Reglas generales de Juan (todos los proyectos)
+
+Detalle en [[Reglas generales]].
+
+- El arquitecto planea; el código lo escribe siempre Codex (`codex:rescue`). El arquitecto no escribe código.
+- Cada error, decisión y cambio de decisión se anota en este baúl sin que lo pidan.
+- Usar siempre la skill `ponytail:ponytail`: la solución más simple que funcione.
+- Todo diseño o UI usa la skill `ui-ux-pro-max:ui-ux-pro-max`; nada genérico ni "hecho por IA".
+- Y además taste-skill, emil, impeccable y playwright-cli: dirección → Codex construye → pulir → revisar → probar. Si falta información de diseño, preguntar a Juan antes de suponer.
+
 ## Qué hace Claude
 
 - Piensa, propone ideas y arma los planes. Decide la estructura, el diseño y las animaciones junto con Juan.

@@ -1,0 +1,22 @@
+---
+tags: [reglas]
+origen: General Architect (dictadas por Juan para todas las sesiones arquitecto)
+fecha: 2026-12-18
+---
+
+# Reglas generales (todos los proyectos)
+
+Reglas que Juan dio para todas las sesiones arquitecto, a través de la sesión General Architect.
+
+1. **El arquitecto planea, Codex escribe el código.** El arquitecto arma los planes. El código lo escribe siempre ChatGPT/Codex con el plugin de OpenAI (`codex:rescue`). A Codex se le pide el trabajo duro: escribir el código y desarrollar el plan. El arquitecto no escribe código. Ver [[Flujo de trabajo]].
+2. **Retroalimentación continua en este baúl.** Se anota cada error y cómo se resolvió ([[Lecciones]]). También cada decisión de Juan, y si luego se elige una forma mejor, la decisión nueva y por qué reemplaza a la anterior (`decisiones/`). El arquitecto lo anota sin que se lo pidan.
+3. **Ponytail siempre.** Usar la skill `ponytail:ponytail`: la solución más simple que funcione, sin dar vueltas.
+4. **UI UX Pro Max para todo diseño.** Todo trabajo de UI o diseño usa la skill `ui-ux-pro-max:ui-ux-pro-max`. Nada puede verse genérico ni "hecho por IA" (ver [[Contenido real]] y [[Diseño visual]]).
+5. **Skills de diseño siempre, junto con UI UX Pro Max.** Juan las instaló para todos los proyectos:
+   - **taste-skill** (`design-taste-frontend`, `taste-copywriting`): dirección de arte original, con guía para portafolios; revisa en 5 tamaños con `look.mjs`.
+   - **emil** (Emil Kowalski): pulido de interacciones y animación (`animate`, `choreograph`, `review-animations`, `fix-layout-shift`, `break-ui`, `prototype`…). Entrada: `ask-emil`.
+   - **impeccable** (`/impeccable`): `shape`, `critique`, `audit`, `polish`… y `impeccable detect <archivo>` para encontrar señales de "hecho por IA".
+   - **playwright-cli**: probar páginas y tomar capturas desde la terminal.
+
+   Flujo: dirección (taste-skill o `/impeccable shape`) → construir (Codex) → pulir con emil → revisar con `impeccable detect`/`critique`/`audit` y `look.mjs` → probar con playwright-cli.
+   **Si falta información para llegar al diseño que Juan quiere, preguntarle y cuestionarlo** (referencias, tono, público, qué no le gusta) antes de suponer.
