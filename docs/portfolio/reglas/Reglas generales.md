@@ -14,7 +14,7 @@ Reglas que Juan dio para todas las sesiones arquitecto, a través de la sesión 
 4. **UI UX Pro Max para todo diseño.** Todo trabajo de UI o diseño usa la skill `ui-ux-pro-max:ui-ux-pro-max`. Nada puede verse genérico ni "hecho por IA" (ver [[Contenido real]] y [[Diseño visual]]).
 5. **Skills de diseño siempre, junto con UI UX Pro Max.** Juan las instaló para todos los proyectos:
    - **taste-skill** (`design-taste-frontend`, `taste-copywriting`): dirección de arte original, con guía para portafolios; revisa en 5 tamaños con `look.mjs`.
-   - **emil** (Emil Kowalski): pulido de interacciones y animación (`animate`, `choreograph`, `review-animations`, `fix-layout-shift`, `break-ui`, `prototype`…). Entrada: `ask-emil`.
+   - **emil** (Emil Kowalski): pulido de interacciones y animación (`animate`, `choreograph`, `review-animations`, `fix-layout-shift`, `break-ui`, `prototype`…). Entrada: `ask-emil`. Algunas (`ask-emil`, `prototype`, `pick-ui-library`, `learn-taste`) solo las lanza Juan con `/emil:<nombre>`; el arquitecto puede leer su criterio en `~/.claude/plugins/cache/emilkowalski/emil/1.0.0/skills/<nombre>/SKILL.md` o sugerirle el comando.
    - **impeccable** (`/impeccable`): `shape`, `critique`, `audit`, `polish`… y `impeccable detect <archivo>` para encontrar señales de "hecho por IA".
    - **playwright-cli**: probar páginas y tomar capturas desde la terminal.
 
