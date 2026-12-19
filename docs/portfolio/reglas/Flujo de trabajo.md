@@ -19,8 +19,8 @@ No se usa Builder ni otra sesión de Claude para el código: el código lo hace 
 3. **Brief.** Claude escribe el brief en `briefs/` con la plantilla [[plantillas/Brief|Brief]].
 4. **Código.** Claude manda el brief a ChatGPT con `codex:rescue`.
 5. **Revisión.** Claude lee el diff, corre lint, build y las pruebas en navegador en muchos tamaños. Si algo falla, vuelve a ChatGPT con el error.
-6. **PR.** Claude abre el PR y le muestra a Juan capturas o el enlace de prueba.
-7. **Merge.** Solo cuando Juan dice "únelo" o "publícalo". Vercel publica `main` solo.
+6. **Mostrar.** Claude le muestra a Juan capturas o el enlace de prueba.
+7. **"¿Subo esto a main?"** Es lo único que Claude le pregunta al terminar la tarea. Con su sí, Claude hace todo: commit, push, PR, merge, actualizar `main` local y borrar la rama. Juan nunca hace push, PR ni merge a mano. Sin su sí, no se sube nada. Vercel publica `main` solo. Ver [[Reglas generales]] (regla 6).
 8. **Memoria.** Lo que se decidió va a `decisiones/`; lo que salió mal va a `lecciones/`.
 
 ## Dónde está cada cosa
