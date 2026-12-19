@@ -4,14 +4,32 @@ tags: [inicio]
 
 # Portafolio
 
-Baúl de Obsidian del portafolio. Vive en la carpeta `docs/portfolio` del repositorio, así que se guarda en GitHub con cada commit.
+Todo el contexto del portafolio de Juan Simón Téllez. Este baúl vive en `docs/portfolio` del repositorio y se guarda en GitHub con cada commit.
 
-## Notas
+## Reglas
 
-- [[PLAN]]: lista de pendientes e ideas del sitio.
-- Briefs de trabajo: [[briefs/story-thread|Hilo dorado]] y [[briefs/story-motion|Movimiento del hilo]].
+- [[Flujo de trabajo]]: quién hace qué (Juan, Claude, ChatGPT) y los pasos de cada cambio.
+- [[CLAUDE]]: reglas para Claude, el arquitecto.
+- [[AGENTS]]: reglas para ChatGPT, el constructor, y reglas de código.
 
-Las notas nuevas se guardan en `notes/` y las imágenes en `assets/`, dentro del baúl.
+## Decisiones
+
+- [[Arquitectura]]: stack, carpetas, idiomas, contacto y publicación.
+- [[Diseño visual]]: colores, tipografía y gustos de Juan.
+- [[UI y UX]]: secciones, tamaños de pantalla y accesibilidad.
+- [[Animaciones]]: principios y cada animación del sitio.
+
+## Lecciones
+
+- [[Lecciones]]: problemas que ya pasaron y la regla para que no se repitan.
+
+## Trabajo
+
+- [[PLAN]]: pendientes e ideas.
+- Briefs: [[briefs/story-thread|Hilo dorado]], [[briefs/story-motion|Movimiento del hilo]].
+- Plantillas en `plantillas/`: [[plantillas/Lección|Lección]], [[plantillas/Decisión|Decisión]], [[plantillas/Brief|Brief]].
+
+Notas sueltas nuevas van a `notes/` y las imágenes a `assets/`.
 
 ## Enlaces
 
