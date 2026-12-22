@@ -8,8 +8,8 @@ tags: [decision, ux]
 
 | Sección | Decisión |
 | --- | --- |
-| Navegación | Enlaces discretos, sección activa marcada, un botón dorado de contacto. Toques de al menos 44px en móvil. |
-| Hero | Nombre y rol en letra display, una línea de valor, dos acciones (proyectos, contacto) y la animación de la línea ([[Animaciones]]). |
+| Navegación | Enlaces discretos, sección activa en dorado y selector de idioma. Toques de al menos 44px en móvil. |
+| Hero | Nombre y rol en letra display, una línea de valor, dos acciones ("Let's talk", que baja a contacto, y "View CV") y la animación de la línea ([[Animaciones]]). |
 | Proyectos | Mazo de tarjetas apiladas en todos los tamaños, con pausa de lectura por tarjeta. Proyectos reales: Setrace y Onmo. |
 | Sobre mí | Rejilla bento: bio, reloj de Bogotá, experiencia, proyectos actuales, stack y forma de trabajo. |
 | Contacto | "Escríbeme una carta": formulario que se dobla y vuela. Si falla, conserva el borrador. |

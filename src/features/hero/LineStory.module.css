@@ -6,27 +6,26 @@
   height: 100%;
 }
 
-.line canvas {
+.picture { container-type: size; }
+
+.picture svg {
+  display: block;
   width: 100%;
-  /* Fill the row without letting the canvas's own size stretch it. */
-  height: 0;
-  min-height: 100%;
-  color: var(--accent);
+  height: 100%;
+  fill: none;
+  stroke: var(--accent);
+  stroke-opacity: .92;
+  stroke-linejoin: round;
+}
+
+.picture path {
+  /* Match the viewBox scale while keeping thin lines legible on small screens. */
+  vector-effect: non-scaling-stroke;
+  stroke-width: max(1.1px, .0085 * min(100cqw / 2.12, 100cqh / 1.95));
 }
 
 .line p {
-  display: grid;
   color: var(--muted);
   font-size: var(--type-small);
   text-align: center;
 }
-
-.line span {
-  grid-area: 1 / 1;
-  opacity: 0;
-  transition: opacity 400ms ease;
-}
-
-.line[data-shape="0"] span:nth-child(1),
-.line[data-shape="1"] span:nth-child(2),
-.line[data-shape="2"] span:nth-child(3) { opacity: 1; }

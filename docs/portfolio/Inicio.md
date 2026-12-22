@@ -27,7 +27,7 @@ Todo el contexto del portafolio de Juan Simón Téllez. Este baúl vive en `docs
 ## Trabajo
 
 - [[PLAN]]: pendientes e ideas.
-- Briefs: [[briefs/story-thread|Hilo dorado]], [[briefs/story-motion|Movimiento del hilo]].
+- Briefs: [[briefs/story-thread|Hilo dorado]], [[briefs/story-motion|Movimiento del hilo]], [[briefs/opus-review|Revisión de diciembre]], [[briefs/touch-still|Contenido quieto en táctil]], [[briefs/onmo-picture|Imagen de ONMO+]], [[briefs/house-background|La casa de fondo]].
 - Plantillas en `plantillas/`: [[plantillas/Lección|Lección]], [[plantillas/Decisión|Decisión]], [[plantillas/Brief|Brief]].
 
 Notas sueltas nuevas van a `notes/` y las imágenes a `assets/`.

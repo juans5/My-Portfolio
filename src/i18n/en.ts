@@ -13,6 +13,7 @@ export const en = {
     about: "About",
     contact: "Contact"
   },
+  house: { next: "Next room", last: "Last room" },
   hero: {
     role: "Senior AI Software Developer · LLM Workflows",
     line: "I turn real problems into web products and AI systems.",
@@ -32,8 +33,8 @@ export const en = {
     onmo: {
       name: "ONMO+ landing page",
       label: "Professional work, 2026",
-      description: "The landing page for a cloud gaming service. It presents the product, its games and its controller, and leads visitors to buy.",
-      alt: "ONMO+ landing page showing a player using a controller to play on a phone.",
+      description: "I built a landing page for this cloud gaming service. It was live for more than 6 months, presenting the product, its games and its controller, and leading visitors to buy.",
+      alt: "ONMO+ website on a desktop and a phone, showing its game library and controller.",
       stack: "Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Zustand",
       link: "Visit ONMO+"
     },
@@ -64,7 +65,7 @@ export const en = {
     time: "Local time in Bogotá",
     experience: "Experience",
     years: "3+ years",
-    onmo: "Building systems. At ONMO+, I built the landing page that is now the main entry point for selling the service.",
+    onmo: "Building systems. At ONMO+, I built a landing page that sold the service for more than 6 months in production.",
     building: "Currently building",
     inUse: "In daily use",
     inDevelopment: "In development",
