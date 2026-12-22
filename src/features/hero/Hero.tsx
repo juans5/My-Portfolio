@@ -13,7 +13,8 @@ export function HeroSection({ chapter }: { chapter: ReactElement }) {
   const t = useText();
   const { language } = useLanguage();
   const ref = useRef<HTMLElement>(null);
-  const scale = useMotionScale();
+  const scale = useMotionScale(false);
+  const reduced = useMotionScale() === 0;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const pan = useTransform(scrollYProgress, progress => progress * scale);
   const nameX = useTransform(pan, amount => -40 * amount);
@@ -38,7 +39,7 @@ export function HeroSection({ chapter }: { chapter: ReactElement }) {
           </div>
         </motion.div>
       </div>
-      <div className={styles.drawing}><LineStory /></div>
+      <div className={styles.drawing}>{reduced && <LineStory />}</div>
       <ScrollCue />
     </header>
   );

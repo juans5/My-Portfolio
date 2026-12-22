@@ -3,16 +3,19 @@ import { motion, useScroll, useTransform, type MotionValue } from "framer-motion
 import { useMotionScale, useScrollDrift } from "@/lib/useScrollDrift";
 import styles from "./ProjectSection.module.css";
 
-function DeckCard({ index, marker, scale, shade, onFocus, children }: {
+const smoothstep = (t: number) => t * t * (3 - 2 * t);
+
+function DeckCard({ index, marker, scale, opacity, shade, onFocus, children }: {
   index: number;
   marker: Ref<HTMLDivElement>;
   scale: MotionValue<number> | number;
+  opacity: MotionValue<number> | number;
   shade?: MotionValue<number>;
   onFocus: (event: FocusEvent<HTMLDivElement>) => void;
   children: ReactElement;
 }) {
   // The zero-height anchor stays in flow as the card pins below it.
-  const { ref, style } = useScrollDrift<HTMLDivElement>({ x: 60, y: 40, rotate: 2, onTouch: false });
+  const { ref, style } = useScrollDrift<HTMLDivElement>({ x: 60, y: 40, rotate: 2 });
   const pin = `calc(var(--pile-top) + ${index} * var(--card-step))`;
   return (
     <>
@@ -21,7 +24,7 @@ function DeckCard({ index, marker, scale, shade, onFocus, children }: {
         <div className={styles.coverRange} ref={marker} style={{ bottom: pin }} />
       </div>
       <motion.div className={styles.card} style={{ top: pin, scale }} onFocusCapture={onFocus}>
-        <motion.div className={styles.surface} style={style}>
+        <motion.div className={styles.surface} style={{ ...style, opacity }}>
           {children}
           {shade && <motion.div aria-hidden="true" className={styles.shade} style={{ opacity: shade }} />}
         </motion.div>
@@ -43,6 +46,8 @@ export function ProjectDeck({ children }: { children: ReactElement[] }) {
   const { scrollYProgress: thirdCover } = useScroll({ target: third, offset: ["start start", "end start"] });
   const firstScale = useTransform(() => 1 - 0.05 * (secondCover.get() + thirdCover.get()));
   const secondScale = useTransform(thirdCover, [0, 1], [1, 0.95]);
+  const firstOpacity = useTransform(secondCover, [0.35, 0.8], [1, 0], { ease: smoothstep });
+  const secondOpacity = useTransform(thirdCover, [0.35, 0.8], [1, 0], { ease: smoothstep });
   const firstShade = useTransform(secondCover, [0, 1], [0, 0.5]);
   const secondShade = useTransform(thirdCover, [0, 1], [0, 0.5]);
 
@@ -65,6 +70,7 @@ export function ProjectDeck({ children }: { children: ReactElement[] }) {
       {children.map((content, index) => (
         <DeckCard key={content.key} index={index} marker={markers[index]}
           scale={scaleCards ? [firstScale, secondScale, 1][index] : 1}
+          opacity={scaleCards ? [firstOpacity, secondOpacity, 1][index] : 1}
           shade={[firstShade, secondShade][index]}
           onFocus={event => uncover(event, index)}>
           {content}

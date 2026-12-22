@@ -18,11 +18,11 @@ Still minimal: one gold line, the existing colors, no particles, no 3D scenes, n
 Replace the vertical route with a flowing serpentine path:
 
 - Hero: the converge point beside the name.
-- Hero â†’ Projects: a long **diagonal sweep down and to the right**, crossing behind the "Projects" title.
+- Hero → Projects: a long **diagonal sweep down and to the right**, crossing behind the "Projects" title.
 - Projects: runs down the **right** side of the deck (desktop), then near the end curves back.
-- Projects â†’ About: a **diagonal sweep back to the left**, then **weaves between the bento cards** (through the gaps, never over text).
-- About â†’ Contact: a wide S-curve across the page, ending by outlining the letter form (keep v1's ending).
-- Curves are smooth cubic BÃ©ziers, no sharp corners. Recalculate from the real layout on resize (reuse `geometry.ts`).
+- Projects → About: a **diagonal sweep back to the left**, then **weaves between the bento cards** (through the gaps, never over text).
+- About → Contact: a wide S-curve across the page, ending by outlining the letter form (keep v1's ending).
+- Curves are smooth cubic Béziers, no sharp corners. Recalculate from the real layout on resize (reuse `geometry.ts`).
 - Phones (< 720px): smaller amplitude. The thread zig-zags gently between the left and right margins in the gaps between blocks, and only crosses the page in empty space between sections. Never over text or buttons.
 
 ## 2. Content moves with the thread (scroll-linked, x and diagonals)
@@ -31,10 +31,10 @@ Use framer-motion `useScroll` + `useTransform` per element (target ref, offsets 
 
 | Where | Motion |
 | --- | --- |
-| Hero, while scrolling away | Name drifts **up-left** (x âˆ’40px, y âˆ’30px) and fades to 0.3; the summary and buttons drift **up-right**; the converging lines rotate slightly (â‰¤ 6Â°) and pan, as if the camera turns. |
-| Projects title + chapter label | Slide in **from the left** (x âˆ’80px â†’ 0). |
-| Project cards | Each card enters **diagonally from the bottom-right** (x 60px, y 40px, rotate 2Â° â†’ 0). Do not break the sticky deck: apply the motion to an inner wrapper, never to the sticky element itself, and never set `overflow: hidden` on any ancestor of the sticky cards. |
-| About bento cards | Alternate: odd cards from the left-bottom diagonal, even cards from the right-bottom diagonal (Â±60px x, 40px y, Â±1.5Â° rotation â†’ 0), slightly staggered by position. |
+| Hero, while scrolling away | Name drifts **up-left** (x −40px, y −30px) and fades to 0.3; the summary and buttons drift **up-right**; the converging lines rotate slightly (≤ 6°) and pan, as if the camera turns. |
+| Projects title + chapter label | Slide in **from the left** (x −80px → 0). |
+| Project cards | Each card enters **diagonally from the bottom-right** (x 60px, y 40px, rotate 2° → 0). Do not break the sticky deck: apply the motion to an inner wrapper, never to the sticky element itself, and never set `overflow: hidden` on any ancestor of the sticky cards. |
+| About bento cards | Alternate: odd cards from the left-bottom diagonal, even cards from the right-bottom diagonal (±60px x, 40px y, ±1.5° rotation → 0), slightly staggered by position. |
 | "How I work" steps | Steps slide in **one after another from the right**, following the thread's direction. |
 | Contact | Tiles come from the bottom-left diagonal, the letter from the bottom-right; the thread finishes its outline as the letter settles. |
 

@@ -19,9 +19,9 @@ Reglas de código que salen de aquí: [[AGENTS]].
 api/contact.ts          Formulario de contacto (Vercel + Resend)
 src/
   components/           Lo que usan 2 o más features (Reveal, Actions)
-  features/             nav, hero, projects, about, contact, story, not-found
+  features/             nav, hero, house, projects, about, contact, story, not-found
   i18n/                 en.ts (fuente), es.ts, fr.ts, it.ts, I18nProvider, useText
-  lib/                  site.ts (enlaces, SECTIONS), useScrollDrift.ts
+  lib/                  site.ts (enlaces, SECTIONS), useScrollDrift.ts, lineShapes.ts
   styles/               tokens.css, global.css
 docs/portfolio/         Este baúl
 docs/cv, docs/og        Fuentes HTML del CV y de la imagen para redes
@@ -53,3 +53,4 @@ docs/cv, docs/og        Fuentes HTML del CV y de la imagen para redes
 - 2026-12: todo en `rem` y la raíz crece por encima de 1440px ([[lecciones/Probar pantallas grandes|Probar pantallas grandes]]).
 - 2026-12: historial reescrito para quitar el crédito de Claude ([[lecciones/Sin crédito de Claude|Sin crédito de Claude]]).
 - 2026-12: baúl de Obsidian en `docs/portfolio`.
+- 2026-12-21: `index.html` lleva dirección canónica y datos `ProfilePage` para buscadores, sin cargo ni datos de contacto.

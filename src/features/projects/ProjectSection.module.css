@@ -13,9 +13,6 @@
   line-height: 1;
 }
 
-/* The sweep disappears behind the lettering. */
-.heading span { background: var(--bg); }
-
 /* The deck: each card pins a step lower than the previous one and covers it. */
 .deck {
   --card-step: 0.75rem;
@@ -63,10 +60,10 @@
   height: 100%;
 }
 
-.onmo { background: var(--project-navy); }
+.onmo { background: var(--glass-navy); }
 .setrace {
-  background: radial-gradient(ellipse 90% 60% at 50% 20%, var(--project-warm-light), transparent),
-    var(--project-brown);
+  background: radial-gradient(ellipse 90% 60% at 50% 20%, var(--glass-warm), transparent),
+    var(--glass-brown);
 }
 
 .frame {
@@ -212,11 +209,6 @@
     mask-composite: intersect;
   }
 
-  .setrace {
-    background: radial-gradient(ellipse 55% 95% at 0% 60%, var(--project-warm-light), transparent),
-      var(--project-brown);
-  }
-
   .setrace .details { margin-left: auto; }
   .setrace .frame {
     inset: -3% auto -5% -5%;
@@ -236,6 +228,15 @@
 /* The picture area is nearly square here: keep the player and the controller in view. */
 @media (720px <= width < 960px) {
   .onmo img { object-position: 55% center; }
+}
+
+/* The painted picture fades on touch need matching opaque backgrounds. */
+@media (pointer: coarse) {
+  .onmo { background: var(--project-navy); }
+  .setrace {
+    background: radial-gradient(ellipse 55% 95% at 0% 60%, var(--project-warm-light), transparent),
+      var(--project-brown);
+  }
 }
 
 /* Keep the sticky card free of clipping and composited masks on touch.

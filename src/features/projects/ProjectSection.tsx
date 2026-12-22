@@ -49,7 +49,7 @@ export function ProjectSection({ chapter }: { chapter: ReactElement }) {
     <section id={SECTIONS.projects} className={styles.projects} aria-labelledby="projects-heading">
       <motion.div {...heading}>
         {chapter}
-        <h2 id="projects-heading" className={styles.heading}><span>{nav.projects}</span></h2>
+        <h2 id="projects-heading" className={styles.heading}>{nav.projects}</h2>
       </motion.div>
       <ProjectDeck>{cards}</ProjectDeck>
     </section>

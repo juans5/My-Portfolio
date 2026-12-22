@@ -2,7 +2,7 @@ export const featuredProjects = [
   {
     id: "onmo",
     image: { src: "/imgs/onmo-card.webp", width: 1840, height: 1000 },
-    href: "https://cloud-gaming-seven.vercel.app",
+    href: "https://onmoplus.com",
   },
   {
     id: "setrace",

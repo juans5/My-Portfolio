@@ -29,11 +29,11 @@ export function entranceRange(top: number, height: number) {
   return { start, end, outline: start + (end - start) * 0.58 };
 }
 
-type Drift = { x: number; y?: number; rotate?: number; delay?: number; settle?: "center" | "start" | "outline"; onTouch?: boolean };
+type Drift = { x: number; y?: number; rotate?: number; delay?: number; settle?: "center" | "start" | "outline" };
 
-export function useScrollDrift<T extends HTMLElement>({ x, y = 0, rotate = 0, delay = 0, settle = "center", onTouch = true }: Drift) {
+export function useScrollDrift<T extends HTMLElement>({ x, y = 0, rotate = 0, delay = 0, settle = "center" }: Drift) {
   const ref = useRef<T>(null);
-  const scale = useMotionScale(onTouch);
+  const scale = useMotionScale(false);
   const { scrollY } = useScroll();
   const range = useMotionValue({ start: 0, end: 1, outline: 1 });
 

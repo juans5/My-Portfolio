@@ -39,6 +39,10 @@ header[id], section[id], footer[id] {
   scroll-margin-top: var(--nav-clearance);
 }
 
+[data-offscreen] *, [data-offscreen] *::before, [data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }

@@ -11,14 +11,14 @@ One strong animation per section, not ten weak ones.
 | Token | Value | Use |
 | --- | --- | --- |
 | `--bg` | `#0B0D10` | Page background, the only one |
-| `--surface` | `#15181D` | Form fields, project frames |
+| `--surface` | `rgb(21 24 29 / .58)` | Glass cards |
 | `--text` | `#F4F1EA` | Headings, body |
 | `--muted` | `#A3A7AE` | Secondary text |
 | `--accent` | `#E8B23A` | Primary action, active nav, small highlights. Never large fills |
 | `--danger` | `#FF8A80` | Form errors |
 
 - Type: Space Grotesk (headings), DM Sans (body). Self-hosted, no Google Fonts request.
-- Display size: `clamp(2.75rem, 8vw, 7.5rem)`. Body: at least 16px. Nothing under 14px.
+- Display size: `clamp(2.75rem, 14vw, 10rem)` for the name, `clamp(2.75rem, 7vw, 6rem)` for section titles. Body: at least 16px. Nothing under 14px.
 - Motion: 200ms for hover and press, 500–700ms for reveals, animate `transform` and `opacity` only, reveal once.
 - Every animation has a `prefers-reduced-motion` version that shows the final state.
 
@@ -65,8 +65,8 @@ Rules:
 
 ### Phase 2: Redesign
 
-- [x] **7. Hero:** name and role in display type, one line of value, two actions (see projects, contact). One background effect instead of 9 endless particle layers.
-- [x] **8. Navigation:** quiet text links, active section marked, one gold contact button. Mobile targets at least 44px (now 26px high, 10px text).
+- [x] **7. Hero:** name and role in display type, one line of value, two actions (contact, CV). One background effect instead of 9 endless particle layers.
+- [x] **8. Navigation:** quiet text links, active section in gold, language selector. Mobile targets at least 44px (now 26px high, 10px text).
 - [x] **9. Projects:** replace the carousel with full-width stacked case studies. Removes the resize bug and the hidden third project.
 - [x] **10. Project content:** problem, my role, result, visible stack, live demo and code links. Replace the ChatBot login screenshot.
 - [x] **11. About:** bento grid with bio, Bogotá clock, experience, current projects, stack and work flow (PR #4). A photo could still be added.
@@ -87,7 +87,7 @@ Rules:
 
 ### Phase 5: Launch
 
-- [ ] **20. SEO and quality:** favicon and Open Graph image done; still to do: meta description per language, Lighthouse run, check Safari, Firefox and a real phone.
+- [ ] **20. SEO and quality:** favicon, Open Graph image, meta description per language, canonical address and `ProfilePage` data done. Still to do: Lighthouse with the computer idle (65 on mobile on 2026-12-21, measured on a busy machine), Safari, Firefox and a real phone.
 
 ## Status, December 2026
 
@@ -98,12 +98,17 @@ Done and live: hero, projects deck, About bento grid, Contact letter, 4 language
 - [x] **Favicon and Open Graph image** (item 20). Highest value for the least work: every shared link shows them.
 - [x] **Navigation** (item 8): mark the active section, 44px tap targets on phones.
 - [x] **Hero entrance** (item 14).
-- [ ] **Setrace screenshots with real data.** The Progress screen in the card says "No data yet".
+- [ ] **Setrace screenshots with real data.** The card shows an empty app: "0/3" sessions, "Log your first weight" and "No data yet", next to text that says it is used daily. Postponed: Juan will send new pictures.
+- [x] **ONMO+ picture:** screens of the new onmoplus.com (2026-12-21).
+- [x] **ONMO+ text and link:** the card links to onmoplus.com. The text describes the landing page Juan built, live for more than 6 months (2026-12-22).
+- [x] **The house behind the page** (2026-12-22): one room per section, with the hero line story in the Home room.
+- [x] **Title and experience text:** "Senior" and "3+ years" stay. Juan has more than 3 years building projects (decided 2026-12-21).
+- [ ] **Content without JavaScript:** the page arrives empty. Render the text at build time.
 - [ ] **Spam limit on the contact form:** a Vercel firewall rule, at most 3 letters per IP per hour. Add it in the Vercel dashboard: Firewall, New rule, path `/api/contact`, rate limit 3 per hour by IP.
 - [ ] **Custom domain** (for example juansimon.dev). Looks professional, and once verified in Resend the letters can go to simontellez05@gmail.com instead of the Resend account inbox (`CONTACT_TO` in Vercel).
 - [x] **Spanish CV** (`docs/cv/cv-es.html` → PDF), linked when the site is in Spanish.
 - [x] **Clean up:** delete `public/designs/` (local only, ignored by git).
-- [x] **Vercel Analytics:** code added. Turn it on in the Vercel dashboard (project, Analytics, Enable) so data is collected.
+- [ ] **Vercel Analytics:** code added, but it was never turned on (checked 2026-12-21). Vercel dashboard, project, Analytics, Enable.
 
 ### Creative ideas
 

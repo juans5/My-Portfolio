@@ -9,7 +9,7 @@
   max-width: 100%;
   padding-inline: var(--space-2);
   border-radius: var(--radius-control);
-  background: var(--surface);
+  background: var(--surface-solid);
 }
 
 .nav ul {
@@ -59,7 +59,7 @@
   color-scheme: dark;
   min-height: 2.75rem;
   padding-inline: var(--space-1);
-  background: var(--surface);
+  background: var(--surface-solid);
   color: var(--text);
   border: 0;
   font: inherit;
@@ -67,7 +67,7 @@
   cursor: pointer;
 }
 
-.nav option { background: var(--surface); color: var(--text); }
+.nav option { background: var(--surface-solid); color: var(--text); }
 .nav select:focus-visible { color: var(--accent); }
 
 @media (hover: hover) {

@@ -12,7 +12,7 @@
 .chapter {
   max-width: 68.75rem;
   margin: 0 auto var(--space-3);
-  font: 500 .7rem/1rem var(--font-body);
+  font: 500 var(--type-small)/1rem var(--font-body);
   text-transform: uppercase;
   letter-spacing: .16em;
   color: var(--muted);

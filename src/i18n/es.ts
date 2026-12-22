@@ -15,6 +15,7 @@ export const es = {
     about: "Sobre mí",
     contact: "Contacto"
   },
+  house: { next: "Siguiente habitación", last: "Última habitación" },
   hero: {
     role: "Senior AI Software Developer · LLM Workflows",
     line: "Convierto problemas reales en productos web y sistemas con IA.",
@@ -34,8 +35,8 @@ export const es = {
     onmo: {
       name: en.projects.onmo.name,
       label: "Trabajo profesional, 2026",
-      description: "La página de presentación de un servicio de juego en la nube. Muestra el producto, sus juegos y su mando, y guía a los visitantes hasta la compra.",
-      alt: "Página de ONMO+ con un jugador que usa un mando para jugar en un teléfono.",
+      description: "Hice una landing page para este servicio de juegos en la nube. Estuvo más de 6 meses en producción, presentando el producto, sus juegos y su mando, y llevando a los visitantes a comprar.",
+      alt: "Sitio web de ONMO+ en un ordenador y un teléfono, con su catálogo de juegos y su mando.",
       stack: en.projects.onmo.stack,
       link: "Visitar ONMO+"
     },
@@ -66,7 +67,7 @@ export const es = {
     time: "Hora local en Bogotá",
     experience: "Experiencia",
     years: "3+ años",
-    onmo: "Construyendo sistemas. En ONMO+ hice la landing page que hoy es la entrada principal para vender el servicio.",
+    onmo: "Construyendo sistemas. En ONMO+ hice una landing page que vendió el servicio durante más de 6 meses en producción.",
     building: "Construyendo ahora",
     inUse: "En uso diario",
     inDevelopment: "En desarrollo",
