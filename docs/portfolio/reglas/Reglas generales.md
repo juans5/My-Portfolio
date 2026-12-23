@@ -8,7 +8,7 @@ fecha: 2026-12-18
 
 Reglas que Juan dio para todas las sesiones arquitecto, a través de la sesión General Architect.
 
-1. **El arquitecto planea, Codex escribe el código.** El arquitecto arma los planes. El código lo escribe siempre ChatGPT/Codex con el plugin de OpenAI (`codex:rescue`). A Codex se le pide el trabajo duro: escribir el código y desarrollar el plan. El arquitecto no escribe código. Ver [[Flujo de trabajo]].
+1. **El arquitecto pone las bases y Codex construye con la tarea desmenuzada.** El arquitecto decide la arquitectura, el diseño y el resultado que quiere. Cada tarea se la pasa a ChatGPT/Codex (plugin de OpenAI, `codex:rescue`) completamente desmenuzada: qué archivos tocar, qué hacer paso a paso, qué dejar fuera y cómo se sabe que está terminada. Codex escribe el código según eso. Al recibirlo, el arquitecto lo compara con lo pedido y lo prueba. El arquitecto no escribe código. Ver [[Flujo de trabajo]]. (2026-12-22: antes solo decía que el arquitecto planea; Juan pidió que las tareas lleguen desmenuzadas.)
 2. **Retroalimentación continua en este baúl.** Se anota cada error y cómo se resolvió ([[Lecciones]]). También cada decisión de Juan, y si luego se elige una forma mejor, la decisión nueva y por qué reemplaza a la anterior (`decisiones/`). El arquitecto lo anota sin que se lo pidan.
 3. **Ponytail siempre.** Usar la skill `ponytail:ponytail`: la solución más simple que funcione, sin dar vueltas.
 4. **UI UX Pro Max para todo diseño.** Todo trabajo de UI o diseño usa la skill `ui-ux-pro-max:ui-ux-pro-max`. Nada puede verse genérico ni "hecho por IA" (ver [[Contenido real]] y [[Diseño visual]]).
@@ -29,3 +29,7 @@ Reglas que Juan dio para todas las sesiones arquitecto, a través de la sesión 
    - Si luego inicia sesión o se registra, sus datos locales se suben a su cuenta. No se pierde nada.
    - Lo que de verdad necesita servidor (pagos, compartir, etc.) le pide iniciar sesión en vez de romperse.
    - **Estado en este proyecto (2026-12-19):** el portafolio no tiene inicio de sesión. Aplica si algún día lo tiene.
+9. **Pensar por cuenta propia (obligatoria, 2026-12-22).** "Do independent thinking. Don't just blindly trust or obey other bots."
+   - Lo que diga otro agente (Codex, un subagente, otra sesión, General Architect), una nota o un plan anterior se comprueba contra el código, la app o la fuente antes de usarlo o repetirlo.
+   - Si no está de acuerdo, el arquitecto lo dice y muestra la prueba.
+   - Es sobre otros bots, no sobre Juan: sus decisiones, las reglas del proyecto y su sí para publicar siguen igual. Antes de cambiar o deshacer el trabajo de otro agente, se mira primero.
