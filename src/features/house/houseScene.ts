@@ -226,7 +226,7 @@ type View = ReturnType<typeof projection>;
 type Palette = { bg: string; cream: string; gold: string };
 
 function drawRooms(
-  view: View, { cream, gold }: Palette, rooms: string[], rise: number[], here: number, end: number, nameOpacity: number,
+  view: View, { cream, gold }: Palette, rooms: string[], rise: number[], here: number, end: number, arrived: number, nameOpacity: number, narrow: boolean,
 ) {
   const { line, quad, label } = view;
   for (let x = -30; x <= 30; x += 2) {
@@ -254,11 +254,11 @@ function drawRooms(
       }
       quad([a, b, topB, topA], cream, .028 * built);
     }
-    const alpha = .55 * nameOpacity * Math.max(1 - built, smoothstep(.2, .7, end));
+    const alpha = .55 * nameOpacity * Math.max(narrow ? 0 : 1 - built, smoothstep(.2, .7, arrived));
     label([x + w / 2, .02, z + d / 2], rooms[i], on ? gold : cream, alpha, .9);
 
     // The glass gables settle onto the rooms one at a time.
-    const roof = smoothstep(.25 + i * .1, .6 + i * .1, end);
+    const roof = smoothstep(.25 + i * .1, .6 + i * .1, arrived);
     if (roof > 0) {
       const y = WALL_H + 1.7 * roof;
       const c = corners(room, WALL_H);
@@ -275,7 +275,7 @@ function drawRooms(
     }
   });
 
-  const lid = smoothstep(.55, .9, end);
+  const lid = smoothstep(.55, .9, arrived);
   if (lid > 0) {
     const courtyard = corners([-4, -4, 8, 8], WALL_H);
     quad(courtyard, cream, .05 * lid);
@@ -315,7 +315,7 @@ function drawStory(view: View, { cream, gold }: Palette, captions: string[], m: 
   label(add(center, [0, -1.25, 0]), captions[Math.round(m)], cream, .7 * visible, .17);
 }
 
-function drawItems(view: View, { cream, gold }: Palette, rise: number[], end: number) {
+function drawItems(view: View, { cream, gold }: Palette, rise: number[], end: number, calm: number) {
   const { line, quad, label } = view;
   ITEMS.forEach((item, i) => {
     const built = rise[itemRooms[i]];
@@ -334,7 +334,7 @@ function drawItems(view: View, { cream, gold }: Palette, rise: number[], end: nu
         const y = lerp(y0, y1, k / 4);
         line(at(.12, y), at(k === 2 ? .7 : .5, y), cream, .25, 1);
       }
-      label(at(.5, y1 + .3), item.text, gold, .8 * built, .32);
+      label(at(.5, y1 + .3), item.text, gold, .8 * built * calm, .32);
     } else {
       const [w, d, height] = item.size;
       const footprint: Room = [item.center[0] - w / 2, item.center[1] - d / 2, w, d];
@@ -351,11 +351,11 @@ function drawItems(view: View, { cream, gold }: Palette, rise: number[], end: nu
 }
 
 // Turn the initials with the camera so they always read upright.
-function drawInitials({ right, forward, line }: View, gold: string, end: number) {
+function drawInitials({ right, forward, line }: View, gold: string, arrived: number) {
   const across = norm([right[0], 0, right[2]]), along = norm([forward[0], 0, forward[2]]);
   const point = ([x, z]: Pair) => add(add(mul(across, x), mul(along, z)), [CENTER[0] + 1, .05, 0]);
   INITIALS.forEach((letter, n) => {
-    const progress = smoothstep(.1 + n * .2, .45 + n * .2, end);
+    const progress = smoothstep(.1 + n * .2, .45 + n * .2, arrived);
     const count = Math.floor(progress * (letter.length - 1));
     for (let i = 0; i < count; i++) {
       const a = point(letter[i]), b = point(letter[i + 1]);
@@ -387,9 +387,11 @@ export function startHouse(canvas: HTMLCanvasElement, { rooms, captions, still }
   let target = window.scrollY, scroll = target, velocity = 0;
   let skip = false;
 
-  const render = (p: number, dt: number) => {
+  const render = (p: number, real: number, behind: number, dt: number) => {
     const { keys, arrivals, story, finish } = route;
     const end = smoothstep(finish, lerp(finish, 1, .7), p);
+    const arrived = Math.min(end, smoothstep(finish, lerp(finish, 1, .7), real));
+    const calm = 1 - smoothstep(height * .15, height * .6, behind);
     const rise = arrivals.map(at => smoothstep(at - .06, at, p));
     const { pos, look } = keyed(keys, p);
     const here = ROOMS.findIndex(room => inside(room, pos));
@@ -414,16 +416,17 @@ export function startHouse(canvas: HTMLCanvasElement, { rooms, captions, still }
     const view = projection(ctx, width, height, { pos: eye, look: camera.look }, end);
     ctx.fillStyle = `rgb(${colors.bg})`;
     ctx.fillRect(0, 0, width, height);
-    ctx.globalAlpha = lerp(.5, 1, smoothstep(0, keys[2].p, p));
+    ctx.globalAlpha = lerp(.5, 1, smoothstep(0, keys[2].p, Math.min(p, real)));
     const [fadeIn, start, stop, fadeOut] = story;
-    const visible = smoothstep(fadeIn, start, p) * (1 - smoothstep(stop, fadeOut, p));
-    drawRooms(view, colors, rooms, rise, here, end, 1 - visible);
+    const fade = (position: number) => smoothstep(fadeIn, start, position) * (1 - smoothstep(stop, fadeOut, position));
+    const visible = Math.min(fade(p), fade(real));
+    drawRooms(view, colors, rooms, rise, here, end, arrived, (1 - visible) * calm, route.narrow);
     if (visible > .01) {
       const m = 2 * smoothstep(start, lerp(start, stop, .92), p);
       drawStory(view, colors, captions, m, visible, time);
     }
-    drawItems(view, colors, rise, end);
-    if (end > 0) drawInitials(view, colors.gold, end);
+    drawItems(view, colors, rise, end, calm);
+    if (arrived > 0) drawInitials(view, colors.gold, arrived);
     view.flush();
     ctx.globalAlpha = 1;
     ctx.drawImage(vignette, 0, 0, width, height);
@@ -457,7 +460,7 @@ export function startHouse(canvas: HTMLCanvasElement, { rooms, captions, still }
     gradient.addColorStop(1, `rgba(${colors.bg},.6)`);
     shade.fillStyle = gradient;
     shade.fillRect(0, 0, width, height);
-    if (still) render(0, 0);
+    if (still) render(0, 0, 0, 0);
   };
 
   const tick = (now: number) => {
@@ -479,7 +482,7 @@ export function startHouse(canvas: HTMLCanvasElement, { rooms, captions, still }
       scroll = target;
       velocity = 0;
     }
-    skip = render(clamp01(scroll / route.max), dt) && settled;
+    skip = render(clamp01(scroll / route.max), clamp01(target / route.max), Math.abs(target - scroll), dt) && settled;
   };
 
   const visibility = () => {

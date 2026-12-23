@@ -21,6 +21,10 @@
 .long { height: calc(var(--story-height) * 2.3); }
 .finish { height: calc(var(--story-height) * .8); }
 
+@media (max-width: 599px) {
+  .finish { height: calc(var(--story-height) * 1.15); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hallway, .finish { display: none; }
 }

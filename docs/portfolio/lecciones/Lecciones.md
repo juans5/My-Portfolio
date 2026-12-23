@@ -12,6 +12,7 @@ Para una lección nueva: copia la plantilla [[plantillas/Lección|Lección]], gu
 | [[Probar pantallas grandes]] | Revisar 1920x950 y 2560x1453 antes de publicar; tamaños en `rem`. | UI |
 | [[Línea alineada con el nombre]] | Medir centros en muchos tamaños; no tocar diseños que Juan ya aprobó. | UI |
 | [[Temblor en móviles]] | Nada de transformaciones con JS ligadas al scroll en pantallas táctiles. | Animación |
+| [[El fondo llega tarde]] | La visibilidad se decide con la posición real del scroll; probar subidas rápidas. | Animación |
 | [[Animaciones fuera de pantalla]] | Las animaciones infinitas se pausan cuando no se ven. | Animación |
 | [[Medir con el equipo libre]] | Mirar CPU y memoria antes de medir; comparar variantes, no notas absolutas. | Entorno |
 | [[Contenido real]] | Mostrar cosas reales de Juan, nunca relleno genérico. | Diseño |
