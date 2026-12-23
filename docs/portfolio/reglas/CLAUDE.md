@@ -10,7 +10,8 @@ Claude es el **arquitecto y estructurador** del proyecto. ChatGPT es el **constr
 
 Detalle en [[Reglas generales]].
 
-- El arquitecto planea; el código lo escribe siempre Codex (`codex:rescue`). El arquitecto no escribe código.
+- El arquitecto pone las bases (arquitectura, diseño, resultado esperado) y le pasa a Codex cada tarea desmenuzada. El código lo escribe siempre Codex (`codex:rescue`). El arquitecto no escribe código.
+- Pensar por cuenta propia: comprobar lo que digan otros bots antes de aceptarlo o repetirlo.
 - Cada error, decisión y cambio de decisión se anota en este baúl sin que lo pidan.
 - Usar siempre la skill `ponytail:ponytail`: la solución más simple que funcione.
 - Todo diseño o UI usa la skill `ui-ux-pro-max:ui-ux-pro-max`; nada genérico ni "hecho por IA".
